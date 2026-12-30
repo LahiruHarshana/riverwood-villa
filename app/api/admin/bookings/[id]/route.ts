@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
-import { cookies } from "next/headers";
 import { z } from "zod";
+import { isNextResponse, requireAdminOrResponse } from "@/lib/auth/admin-session";
+import { reservationErrorResponse, withAdminReservationDb } from "@/lib/api/admin-reservations";
+import { getReservationDetail, transitionReservation } from "@/lib/services/reservations";
 import { ensureMongoIndexes, getMongoDb } from "@/lib/mongodb";
 
 export const runtime = "nodejs";
@@ -12,62 +14,14 @@ const statusSchema = z.object({
 
 type RouteContext = { params: Promise<{ id: string }> };
 
-type BookingDocument = {
-  _id: ObjectId;
-  roomId?: string;
-  roomName?: string;
-  guestName?: string;
-  guestEmail?: string;
-  guestPhone?: string;
-  checkIn?: Date;
-  checkOut?: Date;
-  guests?: number;
-  specialRequests?: string;
-  status?: "pending" | "confirmed" | "cancelled";
-  whatsappSent?: boolean;
-  total?: number;
-  createdAt?: Date;
-};
-
-async function requireAdminSession() {
-  const cookieStore = await cookies();
-  return Boolean(cookieStore.get("__session")?.value);
-}
-
 async function getBookingId(context: RouteContext) {
   const { id } = await context.params;
   return ObjectId.isValid(id) ? new ObjectId(id) : null;
 }
 
-function serializeDate(value: unknown) {
-  if (value instanceof Date) return value.toISOString();
-  if (typeof value === "string") return value;
-  return new Date(0).toISOString();
-}
-
-function serializeBooking(booking: BookingDocument) {
-  return {
-    id: booking._id.toString(),
-    roomId: booking.roomId || "",
-    roomName: booking.roomName || "Room",
-    guestName: booking.guestName || "",
-    guestEmail: booking.guestEmail || "",
-    guestPhone: booking.guestPhone || "",
-    checkIn: serializeDate(booking.checkIn),
-    checkOut: serializeDate(booking.checkOut),
-    guests: Number(booking.guests || 1),
-    specialRequests: booking.specialRequests || "",
-    status: booking.status || "pending",
-    whatsappSent: Boolean(booking.whatsappSent),
-    total: Number(booking.total || 0),
-    createdAt: serializeDate(booking.createdAt),
-  };
-}
-
 export async function DELETE(_request: NextRequest, context: RouteContext) {
-  if (!(await requireAdminSession())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const admin = await requireAdminOrResponse();
+  if (isNextResponse(admin)) return admin;
 
   const bookingId = await getBookingId(context);
 
@@ -100,71 +54,34 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
 }
 
 export async function GET(_request: NextRequest, context: RouteContext) {
-  if (!(await requireAdminSession())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const ctx = await withAdminReservationDb();
+  if (ctx.response) return ctx.response;
 
-  const bookingId = await getBookingId(context);
-
-  if (!bookingId) {
-    return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-  }
-
+  const { id } = await context.params;
   try {
-    await ensureMongoIndexes();
-
-    const db = await getMongoDb();
-    const booking = await db.collection("bookings").findOne({ _id: bookingId });
-
-    if (!booking) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({ booking: serializeBooking(booking) });
+    const detail = await getReservationDetail(ctx.db!, id);
+    return NextResponse.json({ booking: detail.booking, reservation: detail.reservation, events: detail.events });
   } catch (error) {
-    console.error("Admin booking lookup failed:", error);
-    return NextResponse.json({ error: "Failed to load booking" }, { status: 500 });
+    return reservationErrorResponse(error);
   }
 }
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
-  if (!(await requireAdminSession())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const ctx = await withAdminReservationDb();
+  if (ctx.response) return ctx.response;
 
-  const bookingId = await getBookingId(context);
-
-  if (!bookingId) {
-    return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-  }
-
+  const { id } = await context.params;
   try {
-    await ensureMongoIndexes();
-
     const { status } = statusSchema.parse(await request.json());
-    const db = await getMongoDb();
-    const booking = await db.collection("bookings").findOneAndUpdate(
-      { _id: bookingId },
-      { $set: { status, updatedAt: new Date() } },
-      { returnDocument: "after" }
+    const detail = await transitionReservation(
+      ctx.client!,
+      ctx.db!,
+      id,
+      { status, confirm: status === "cancelled" },
+      { uid: ctx.admin!.uid }
     );
-
-    if (!booking) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-    }
-
-    await db.collection("roomBlocks").updateMany(
-      { bookingId: bookingId.toString() },
-      { $set: { status, active: status !== "cancelled", updatedAt: new Date() } }
-    );
-
-    return NextResponse.json({ booking: serializeBooking(booking) });
+    return NextResponse.json({ booking: detail.booking, reservation: detail.reservation });
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.issues }, { status: 400 });
-    }
-
-    console.error("Admin booking update failed:", error);
-    return NextResponse.json({ error: "Failed to update booking" }, { status: 500 });
+    return reservationErrorResponse(error);
   }
 }

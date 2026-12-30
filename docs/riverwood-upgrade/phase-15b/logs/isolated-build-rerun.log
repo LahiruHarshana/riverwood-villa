@@ -1,0 +1,161 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 build:isolated
+> node scripts/run-isolated-build.mjs
+
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 build
+> next build
+
+▲ Next.js 16.2.9 (Turbopack)
+- Environments: .env
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ Compiled successfully in 5.5s
+  Running TypeScript ...
+  Finished TypeScript in 5.2s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/84) ...
+  Generating static pages using 9 workers (21/84) 
+  Generating static pages using 9 workers (42/84) 
+  Generating static pages using 9 workers (63/84) 
+✓ Generating static pages using 9 workers (84/84) in 474ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /admin/bookings
+├ ƒ /admin/bookings/[id]
+├ ○ /admin/login
+├ ○ /admin/rates
+├ ○ /admin/rates/calendar
+├ ○ /admin/rates/occupancy
+├ ○ /admin/rates/overrides
+├ ○ /admin/rates/plans
+├ ƒ /admin/rates/plans/[id]
+├ ƒ /admin/rates/plans/[id]/edit
+├ ○ /admin/rates/plans/new
+├ ○ /admin/rates/preview
+├ ○ /admin/rates/seasons
+├ ƒ /admin/rates/seasons/[id]
+├ ○ /admin/rates/seasons/new
+├ ○ /admin/rates/weekend
+├ ○ /admin/reservations
+├ ƒ /admin/reservations/[id]
+├ ○ /admin/reservations/calendar
+├ ○ /admin/reservations/new
+├ ○ /admin/rooms
+├ ƒ /admin/rooms/[id]/edit
+├ ƒ /admin/rooms/[id]/preview
+├ ○ /admin/rooms/amenities
+├ ○ /admin/rooms/mapping
+├ ○ /admin/rooms/new
+├ ○ /admin/rooms/readiness
+├ ○ /admin/rooms/units
+├ ƒ /admin/rooms/units/[unitId]
+├ ƒ /admin/rooms/units/[unitId]/edit
+├ ○ /admin/rooms/units/bulk
+├ ○ /admin/rooms/units/new
+├ ○ /admin/rooms/villa
+├ ○ /admin/settings/booking
+├ ƒ /api/admin/analytics
+├ ƒ /api/admin/bookings
+├ ƒ /api/admin/bookings/[id]
+├ ƒ /api/admin/calendar
+├ ƒ /api/admin/daily-overrides
+├ ƒ /api/admin/dashboard/summary
+├ ƒ /api/admin/inventory-indexes
+├ ƒ /api/admin/inventory-mapping
+├ ƒ /api/admin/inventory-mapping/validate
+├ ƒ /api/admin/inventory-readiness
+├ ƒ /api/admin/notifications/[id]/retry
+├ ƒ /api/admin/occupancy-pricing
+├ ƒ /api/admin/occupancy-pricing/[id]
+├ ƒ /api/admin/pricing/nightly
+├ ƒ /api/admin/pricing/preview
+├ ƒ /api/admin/rate-plans
+├ ƒ /api/admin/rate-plans/[id]
+├ ƒ /api/admin/rate-plans/[id]/activate
+├ ƒ /api/admin/rate-plans/[id]/archive
+├ ƒ /api/admin/rate-plans/[id]/deactivate
+├ ƒ /api/admin/rate-plans/[id]/dependencies
+├ ƒ /api/admin/rate-plans/[id]/duplicate
+├ ƒ /api/admin/rate-plans/[id]/restore
+├ ƒ /api/admin/rate-plans/catalog
+├ ƒ /api/admin/rate-plans/villa-price
+├ ƒ /api/admin/rates/calendar
+├ ƒ /api/admin/rates/calendar/bulk-apply
+├ ƒ /api/admin/rates/calendar/bulk-preview
+├ ƒ /api/admin/rates/calendar/history
+├ ƒ /api/admin/rates/calendar/preview
+├ ƒ /api/admin/rates/restrictions
+├ ƒ /api/admin/rates/restrictions/[id]
+├ ƒ /api/admin/rates/restrictions/[id]/archive
+├ ƒ /api/admin/reservations
+├ ƒ /api/admin/reservations/[id]
+├ ƒ /api/admin/reservations/[id]/assign
+├ ƒ /api/admin/reservations/[id]/events
+├ ƒ /api/admin/reservations/[id]/modify
+├ ƒ /api/admin/reservations/[id]/notes
+├ ƒ /api/admin/reservations/[id]/notifications
+├ ƒ /api/admin/reservations/[id]/payments
+├ ƒ /api/admin/reservations/[id]/payments/[paymentId]/reverse
+├ ƒ /api/admin/reservations/[id]/transition
+├ ƒ /api/admin/reservations/calendar
+├ ƒ /api/admin/reservations/catalog
+├ ƒ /api/admin/reservations/preview
+├ ƒ /api/admin/room-amenities
+├ ƒ /api/admin/room-amenities/[id]
+├ ƒ /api/admin/room-units
+├ ƒ /api/admin/room-units/[id]
+├ ƒ /api/admin/room-units/[id]/archive
+├ ƒ /api/admin/room-units/[id]/restore
+├ ƒ /api/admin/room-units/bulk
+├ ƒ /api/admin/room-wizard
+├ ƒ /api/admin/room-wizard/[roomId]
+├ ƒ /api/admin/rooms
+├ ƒ /api/admin/rooms/[id]
+├ ƒ /api/admin/seasonal-rates
+├ ƒ /api/admin/seasonal-rates/[id]
+├ ƒ /api/admin/settings/booking
+├ ƒ /api/admin/settings/booking/history
+├ ƒ /api/admin/settings/booking/preview
+├ ƒ /api/admin/villa-configuration
+├ ƒ /api/admin/weekend-pricing
+├ ƒ /api/analytics/view
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/session
+├ ƒ /api/availability
+├ ƒ /api/booking/config
+├ ƒ /api/bookings
+├ ƒ /api/notify-booking
+├ ƒ /api/quotes
+├ ƒ /api/rooms
+├ ○ /blog/weligama-travel-guide-riverwood-villa
+├ ○ /contact
+├ ○ /experiences
+├ ○ /gallery
+├ ○ /robots.txt
+├ ○ /rooms
+├ ƒ /rooms/[slug]
+├ ○ /sitemap.xml
+├ ○ /things-to-do-in-weligama
+└ ○ /villa-weligama
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.2.9
+- Local:         http://localhost:50954
+- Network:       http://192.168.1.179:50954
+✓ Ready in 68ms

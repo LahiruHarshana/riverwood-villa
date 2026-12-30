@@ -9,7 +9,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { setSessionCookie } from "@/lib/auth";
 import { Spinner } from "@/components/ui/Spinner";
-import { ArrowRight, BadgeCheck, Eye, EyeOff, KeyRound, Lock, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -71,26 +71,17 @@ export default function AdminLoginPage() {
               </div>
 
               <div className="mt-12">
-                <span className="admin-login-pill"><Sparkles className="h-3.5 w-3.5" /> Private operations</span>
-                <h1 className="admin-login-headline">Command every stay with calm precision.</h1>
+                <h1 className="admin-login-headline">Riverwood Villa administration</h1>
                 <p className="admin-login-copy">
-                  Secure access for managing reservations, rooms, and guest communication from a focused modern workspace.
+                  Secure access for managing reservations, room types, and guest communication.
                 </p>
               </div>
             </div>
 
             <div className="admin-login-insights">
               <div>
-                <BadgeCheck className="h-4 w-4" />
-                <span>Live room inventory</span>
-              </div>
-              <div>
                 <ShieldCheck className="h-4 w-4" />
-                <span>Protected admin access</span>
-              </div>
-              <div>
-                <KeyRound className="h-4 w-4" />
-                <span>Session secured by Firebase</span>
+                <span>Administrator access only</span>
               </div>
             </div>
           </div>

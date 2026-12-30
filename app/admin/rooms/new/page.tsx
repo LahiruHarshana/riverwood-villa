@@ -1,36 +1,19 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { RoomForm } from "@/components/admin/RoomForm";
+import RoomWizard from "@/components/admin/room-wizard/RoomWizard";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { createRoom, RoomFormData } from "@/lib/firestore/rooms";
 
 export default function NewRoomPage() {
-  const router = useRouter();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (data: RoomFormData) => {
-    setIsSubmitting(true);
-    try {
-      await createRoom(data);
-      router.push("/admin/rooms");
-    } catch (error) {
-      console.error("Failed to create room:", error);
-      setIsSubmitting(false);
-    }
-  };
-
   return (
-    <div className="mx-auto max-w-3xl admin-fade-in">
+    <div className="mx-auto max-w-6xl admin-fade-in">
       <AdminPageHeader
         kicker="Inventory"
-        title="Add room"
-        subtitle="Create a room listing with guest-ready details and imagery."
+        title="Add Room Type"
+        subtitle="Create room information, beds, photos, pricing, and publication settings."
         backHref="/admin/rooms"
-        backLabel="Back to rooms"
+        backLabel="Back to room types"
       />
-      <RoomForm onSubmit={handleSubmit} isSubmitting={isSubmitting} />
+      <RoomWizard mode="create" />
     </div>
   );
 }

@@ -1,0 +1,208 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 build:isolated
+> node scripts/run-isolated-build.mjs
+
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 build
+> next build
+
+▲ Next.js 16.2.9 (Turbopack)
+- Environments: .env
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ Compiled successfully in 5.7s
+  Running TypeScript ...
+  Finished TypeScript in 5.2s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/84) ...
+  Generating static pages using 9 workers (21/84) 
+  Generating static pages using 9 workers (42/84) 
+  Generating static pages using 9 workers (63/84) 
+Sitemap room lookup failed: Error: Sitemap room lookup timed out.
+    at ignore-listed frames
+Error occurred prerendering page "/sitemap.xml". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Sitemap room lookup timed out.
+    at ignore-listed frames
+Export encountered an error on /sitemap.xml/route: /sitemap.xml, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
+Isolated build first attempt failed; retrying once.
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 build
+> next build
+
+▲ Next.js 16.2.9 (Turbopack)
+- Environments: .env
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ Compiled successfully in 5.3s
+  Running TypeScript ...
+  Finished TypeScript in 5.1s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/84) ...
+  Generating static pages using 9 workers (21/84) 
+  Generating static pages using 9 workers (42/84) 
+  Generating static pages using 9 workers (63/84) 
+MongoServerSelectionError: Server selection timed out after 8000 ms
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+MongoServerSelectionError: Server selection timed out after 8000 ms
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+MongoServerSelectionError: Server selection timed out after 8000 ms
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+MongoServerSelectionError: Server selection timed out after 8000 ms
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+MongoServerSelectionError: Server selection timed out after 8000 ms
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+Sitemap room lookup failed: MongoServerSelectionError: Server selection timed out after 8000 ms
+    at async o (.next/server/chunks/[root-of-the-server]__0qkah6x._.js:1:3754)
+    at async (.next/server/chunks/[root-of-the-server]__0qkah6x._.js:1:3876)
+    at async n (.next/server/chunks/[root-of-the-server]__1gz7yv7._.js:1:3855)
+    at async s (.next/server/chunks/[root-of-the-server]__1gz7yv7._.js:1:4015) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+Error occurred prerendering page "/sitemap.xml". Read more: https://nextjs.org/docs/messages/prerender-error
+MongoServerSelectionError: Server selection timed out after 8000 ms
+    at async o (.next/server/chunks/[root-of-the-server]__0qkah6x._.js:1:3754)
+    at async (.next/server/chunks/[root-of-the-server]__0qkah6x._.js:1:3876)
+    at async n (.next/server/chunks/[root-of-the-server]__1gz7yv7._.js:1:3855)
+    at async s (.next/server/chunks/[root-of-the-server]__1gz7yv7._.js:1:4015) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+Export encountered an error on /sitemap.xml/route: /sitemap.xml, exiting the build.
+MongoServerSelectionError: Server selection timed out after 8000 ms
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(1) { '127.0.0.1:49796' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'testset',
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined
+}
+⨯ Next.js build worker exited with code: 1 and signal: null

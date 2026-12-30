@@ -1,0 +1,27 @@
+{
+  "roomTypeToUnitId": {
+    "6b328d2fe1fcc1e21ef5424a": [
+      "6b328d2fe1fcc1e21ef5424b",
+      "6b328d2fe1fcc1e21ef5424c",
+      "6b328d2fe1fcc1e21ef5424d"
+    ],
+    "6a47606f3b583ac9a021024b": [
+      "6b328d30e1fcc1e21ef5424e",
+      "6b328d30e1fcc1e21ef5424f"
+    ],
+    "6a475af5271139ff53e32d6f": [
+      "6b328d30e1fcc1e21ef54250",
+      "6b328d30e1fcc1e21ef54251",
+      "6b328d30e1fcc1e21ef54252"
+    ],
+    "6b328d30e1fcc1e21ef54253": [
+      "6b328d31e1fcc1e21ef54254",
+      "6b328d31e1fcc1e21ef54255",
+      "6b328d31e1fcc1e21ef54256"
+    ]
+  },
+  "bookingToUnitId": {
+    "6b035bd77fa2b309755268d4": "6b328d2fe1fcc1e21ef5424b",
+    "6b2ff58ecebe333c18cf2c68": "6b328d2fe1fcc1e21ef5424b"
+  }
+}

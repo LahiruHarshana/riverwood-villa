@@ -1,7 +1,17 @@
-export type BookingStatus = "pending" | "confirmed" | "cancelled";
+export type BookingStatus =
+  | "pending"
+  | "confirmed"
+  | "declined"
+  | "expired"
+  | "cancelled"
+  | "checked_in"
+  | "checked_out"
+  | "no_show";
 
 export type Booking = {
   id: string;
+  bookingReference?: string;
+  currency?: string;
   roomId: string;
   roomName: string;
   guestName: string;
@@ -51,15 +61,32 @@ function toBooking(booking: BookingPayload): Booking {
   };
 }
 
-export async function getBookings(filters?: { status?: string; roomId?: string }): Promise<Booking[]> {
+export type BookingQueryFilters = {
+  status?: string;
+  roomId?: string;
+  q?: string;
+  view?: string;
+  checkInFrom?: string;
+  checkInTo?: string;
+};
+
+export async function getBookings(
+  filters?: BookingQueryFilters,
+  init?: RequestInit
+): Promise<Booking[]> {
   const params = new URLSearchParams();
 
-  if (filters?.status) params.set("status", filters.status);
+  if (filters?.status && filters.status !== "all") params.set("status", filters.status);
   if (filters?.roomId) params.set("roomId", filters.roomId);
+  if (filters?.q) params.set("q", filters.q);
+  if (filters?.view) params.set("view", filters.view);
+  if (filters?.checkInFrom) params.set("checkInFrom", filters.checkInFrom);
+  if (filters?.checkInTo) params.set("checkInTo", filters.checkInTo);
 
   const query = params.toString();
   const data = await requestJson<{ bookings: BookingPayload[] }>(
-    `/api/admin/bookings${query ? `?${query}` : ""}`
+    `/api/admin/bookings${query ? `?${query}` : ""}`,
+    init
   );
 
   return data.bookings.map(toBooking);

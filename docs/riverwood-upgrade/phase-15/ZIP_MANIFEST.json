@@ -1,0 +1,9 @@
+{
+  "zip": "docs/riverwood-upgrade/RIVERWOOD_PHASE_15_QA_RELEASE_READINESS.zip",
+  "sha256": "0269e6cfaae16ca99cd9e123b7c875abf72086f7f76687645de7c133905bd01d",
+  "bytes": 83042700,
+  "markdownFiles": 13,
+  "screenshots": 95,
+  "verified": true,
+  "note": "unzip -t reported no errors. Verify with shasum -a 256 docs/riverwood-upgrade/RIVERWOOD_PHASE_15_QA_RELEASE_READINESS.zip."
+}

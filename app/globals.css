@@ -533,9 +533,11 @@ body {
 
 @media (max-width: 1080px) {
   .mp-header { grid-template-columns: 1fr auto auto; }
+  .mp-header.is-menu-open { background: #102219; border-bottom-color: transparent; }
   .mp-desktop-nav { display: none; }
-  .mp-menu-button { display: grid; place-items: center; margin-left: .65rem; color: inherit; }
-  .mp-mobile-panel { position: fixed; inset: 0; z-index: -1; display: grid; align-items: center; padding: 7rem var(--gutter) 3rem; background: #102219; opacity: 0; visibility: hidden; transform: translateY(-1rem); transition: opacity .35s ease, visibility .35s ease, transform .5s var(--ease-reveal); }
+  .mp-menu-button { display: grid; place-items: center; margin-left: .65rem; color: inherit; position: relative; z-index: 2; }
+  .mp-brand, .mp-book-link { position: relative; z-index: 2; }
+  .mp-mobile-panel { position: fixed; inset: 0; z-index: 2990; display: grid; align-items: center; padding: 7rem var(--gutter) 3rem; background: #102219; color: #fff; opacity: 0; visibility: hidden; transform: translateY(-1rem); transition: opacity .35s ease, visibility .35s ease, transform .5s var(--ease-reveal); }
   .mp-mobile-panel.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
   .mp-mobile-panel nav { display: flex; flex-direction: column; }
   .mp-mobile-panel a { padding: .5rem 0; font-family: var(--font-serif); font-size: clamp(2.3rem, 7vw, 4.5rem); line-height: 1; }
@@ -8170,6 +8172,54 @@ html.lenis body {
   flex: 0 0 auto;
 }
 
+.ms-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ms-qty button {
+  display: inline-flex;
+  width: 1.7rem;
+  height: 1.7rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+}
+
+.ms-qty button:disabled {
+  opacity: 0.4;
+}
+
+.ms-selection-summary {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ms-combo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.ms-combo {
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
 .ms-reset-btn {
   display: flex;
   width: fit-content;
@@ -8441,6 +8491,54 @@ html.lenis body {
   background: #f8faf8;
 }
 
+.ms-product-prep {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.ms-product-prep label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: #333;
+}
+
+.ms-quote {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fafafa;
+  color: #1a1a1a;
+}
+
+.ms-quote-title {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.ms-quote ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ms-quote li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
 /* ═══ MODERN BOOKING SEARCH — hero variant ═══ */
 
 .ms-hero {
@@ -8675,7 +8773,7 @@ html.lenis body {
   margin-top: 0.65rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(15, 20, 17, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 0.85rem;
@@ -8766,6 +8864,25 @@ html.lenis body {
 
 .ms-hero .ms-room-check {
   color: #fff;
+}
+
+.ms-hero .ms-qty button,
+.ms-hero .ms-combo,
+.ms-hero .ms-selection-summary,
+.ms-hero .ms-quote {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.ms-hero .ms-quote {
+  max-height: 16rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ms-hero .ms-quote-title {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ── Hero request ── */

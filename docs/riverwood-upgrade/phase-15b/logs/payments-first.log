@@ -1,0 +1,17 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:payments
+> PLAYWRIGHT_CHANNEL=chrome playwright test -c playwright.payments.config.ts
+
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 2 tests using 1 worker
+
+(node:70244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-14-real-payments.spec.ts:46:7 › Phase 14 real payment and notification administration › records payments, shows validation, reverses entries and retries notifications (10.3s)
+(node:70312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [mobile-chrome] › tests/e2e/phase-14-real-payments.spec.ts:46:7 › Phase 14 real payment and notification administration › records payments, shows validation, reverses entries and retries notifications (7.1s)
+
+  2 passed (22.7s)

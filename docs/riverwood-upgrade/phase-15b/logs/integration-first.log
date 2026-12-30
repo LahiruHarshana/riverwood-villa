@@ -1,0 +1,780 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:integration
+> vitest run tests/integration
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /Users/lahiruharshanajayasinghe/Documents/riverwood-villa
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration A legacy inventory
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at Socket.<anonymous> (node:internal/child_process:498:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:355:12)
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration A legacy inventory
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at Socket.<anonymous> (node:internal/child_process:498:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:355:12)
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration C shared inventory
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at Socket.<anonymous> (node:internal/child_process:498:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:355:12)
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration C shared inventory
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at Socket.<anonymous> (node:internal/child_process:498:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:355:12)
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 payment ledger reconciliation
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 payment ledger reconciliation
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration B manual booking conflict
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration B manual booking conflict
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/phase-15-reconciliation.test.ts (9 tests | 9 skipped) 371ms
+stderr | tests/integration/room-amenities.test.ts > room amenities catalog
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/room-amenities.test.ts > room amenities catalog
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/room-amenities.test.ts (4 tests | 4 skipped) 65ms
+stderr | tests/integration/calendar.test.ts > rates and availability calendar
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/calendar.test.ts > rates and availability calendar
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/calendar.test.ts (4 tests | 4 skipped) 67ms
+stderr | tests/integration/public-booking.test.ts > public booking integration
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/public-booking.test.ts > public booking integration
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/public-booking.test.ts (6 tests | 6 skipped) 66ms
+stderr | tests/integration/dynamic-pricing.test.ts > dynamic pricing persistence and preview
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/dynamic-pricing.test.ts > dynamic pricing persistence and preview
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/dynamic-pricing.test.ts (6 tests | 6 skipped) 62ms
+stderr | tests/integration/rate-plans.test.ts > rate plan persistence and preview
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/rate-plans.test.ts > rate plan persistence and preview
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/rate-plans.test.ts (6 tests | 6 skipped) 65ms
+stderr | tests/integration/inventory-engine.test.ts > inventory engine integration
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/inventory-engine.test.ts > inventory engine integration
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/inventory-engine.test.ts (9 tests | 9 skipped) 62ms
+stderr | tests/integration/phase-06c-publication.test.ts > phase 06c isolated publication
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/phase-06c-publication.test.ts > phase 06c isolated publication
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/phase-06c-publication.test.ts (9 tests | 9 skipped) 62ms
+stderr | tests/integration/reservations.test.ts > reservation management
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/reservations.test.ts > reservation management
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/reservations.test.ts (10 tests | 10 skipped) 69ms
+stderr | tests/integration/manual-booking.test.ts > legacy manual booking
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/manual-booking.test.ts > legacy manual booking
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/manual-booking.test.ts (8 tests | 8 skipped) 64ms
+stderr | tests/integration/reservation-timeline-v2.test.ts > isolated V2 reservation timeline
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/reservation-timeline-v2.test.ts > isolated V2 reservation timeline
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/reservation-timeline-v2.test.ts (1 test | 1 skipped) 65ms
+stderr | tests/integration/manual-booking-v2.test.ts > isolated V2 manual booking
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/manual-booking-v2.test.ts > isolated V2 manual booking
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/manual-booking-v2.test.ts (2 tests | 2 skipped) 65ms
+stderr | tests/integration/public-booking-v2.test.ts > isolated V2 public booking competition
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/public-booking-v2.test.ts > isolated V2 public booking competition
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/public-booking-v2.test.ts (1 test | 1 skipped) 66ms
+stderr | tests/integration/booking-settings.test.ts > booking settings persistence
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/booking-settings.test.ts > booking settings persistence
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/booking-settings.test.ts (4 tests | 4 skipped) 66ms
+stderr | tests/integration/payments-notifications.test.ts > payment ledger and notification outbox
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/payments-notifications.test.ts > payment ledger and notification outbox
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/payments-notifications.test.ts (8 tests | 8 skipped) 65ms
+stderr | tests/integration/physical-inventory-concurrency.test.ts > physical inventory concurrency
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/physical-inventory-concurrency.test.ts > physical inventory concurrency
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/physical-inventory-concurrency.test.ts (8 tests | 8 skipped) 66ms
+stderr | tests/integration/reservation-timeline.test.ts > legacy reservation timeline
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/reservation-timeline.test.ts > legacy reservation timeline
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/reservation-timeline.test.ts (3 tests | 3 skipped) 66ms
+stderr | tests/integration/reservation-assignment.test.ts > reservation physical assignment
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/reservation-assignment.test.ts > reservation physical assignment
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/reservation-assignment.test.ts (2 tests | 2 skipped) 71ms
+stderr | tests/integration/room-wizard-persistence.test.ts > room wizard persistence
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/room-wizard-persistence.test.ts > room wizard persistence
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/room-wizard-persistence.test.ts (4 tests | 4 skipped) 65ms
+stderr | tests/integration/room-units-bulk.test.ts > room units bulk
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/room-units-bulk.test.ts > room units bulk
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/room-units-bulk.test.ts (2 tests | 2 skipped) 66ms
+stderr | tests/integration/public-booking-legacy.test.ts > legacy public booking compatibility
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+stderr | tests/integration/public-booking-legacy.test.ts > legacy public booking compatibility
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/public-booking-legacy.test.ts (1 test | 1 skipped) 68ms
+stderr | tests/integration/index-readiness.test.ts > inventory index readiness
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "48" and signal "null"
+    at MongoInstance.closeHandler (/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+ ❯ tests/integration/index-readiness.test.ts (2 tests | 2 skipped) 66ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 25 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/booking-settings.test.ts > booking settings persistence
+ FAIL  tests/integration/calendar.test.ts > rates and availability calendar
+ FAIL  tests/integration/dynamic-pricing.test.ts > dynamic pricing persistence and preview
+ FAIL  tests/integration/index-readiness.test.ts > inventory index readiness
+ FAIL  tests/integration/inventory-engine.test.ts > inventory engine integration
+ FAIL  tests/integration/manual-booking-v2.test.ts > isolated V2 manual booking
+ FAIL  tests/integration/manual-booking.test.ts > legacy manual booking
+ FAIL  tests/integration/payments-notifications.test.ts > payment ledger and notification outbox
+ FAIL  tests/integration/phase-06c-publication.test.ts > phase 06c isolated publication
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 payment ledger reconciliation
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration B manual booking conflict
+ FAIL  tests/integration/physical-inventory-concurrency.test.ts > physical inventory concurrency
+ FAIL  tests/integration/public-booking-legacy.test.ts > legacy public booking compatibility
+ FAIL  tests/integration/public-booking-v2.test.ts > isolated V2 public booking competition
+ FAIL  tests/integration/public-booking.test.ts > public booking integration
+ FAIL  tests/integration/rate-plans.test.ts > rate plan persistence and preview
+ FAIL  tests/integration/reservation-assignment.test.ts > reservation physical assignment
+ FAIL  tests/integration/reservation-timeline-v2.test.ts > isolated V2 reservation timeline
+ FAIL  tests/integration/reservation-timeline.test.ts > legacy reservation timeline
+ FAIL  tests/integration/reservations.test.ts > reservation management
+ FAIL  tests/integration/room-amenities.test.ts > room amenities catalog
+ FAIL  tests/integration/room-units-bulk.test.ts > room units bulk
+ FAIL  tests/integration/room-wizard-persistence.test.ts > room wizard persistence
+Error: Instance closed unexpectedly with code "48" and signal "null"
+ ❯ MongoInstance.closeHandler node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:639:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  tests/integration/booking-settings.test.ts > booking settings persistence
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/booking-settings.test.ts:45:17
+     43|   afterAll(async () => {
+     44|     process.env.INVENTORY_V2 = previousV2;
+     45|     await mongo.stop();
+       |                 ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  tests/integration/calendar.test.ts > rates and availability calendar
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/calendar.test.ts:155:17
+    153|
+    154|   afterAll(async () => {
+    155|     await mongo.stop();
+       |                 ^
+    156|   });
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  tests/integration/dynamic-pricing.test.ts > dynamic pricing persistence and preview
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/dynamic-pricing.test.ts:123:17
+    121|
+    122|   afterAll(async () => {
+    123|     await mongo.stop();
+       |                 ^
+    124|   });
+    125|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  tests/integration/index-readiness.test.ts > inventory index readiness
+TypeError: Cannot read properties of undefined (reading 'close')
+ ❯ tests/integration/index-readiness.test.ts:22:18
+     20|
+     21|   afterAll(async () => {
+     22|     await client.close();
+       |                  ^
+     23|     await server.stop();
+     24|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  tests/integration/inventory-engine.test.ts > inventory engine integration
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/inventory-engine.test.ts:79:15
+     77|
+     78|   afterAll(async () => {
+     79|     await ctx.stop();
+       |               ^
+     80|   });
+     81|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  tests/integration/manual-booking-v2.test.ts > isolated V2 manual booking
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/manual-booking-v2.test.ts:65:17
+     63|   afterAll(async () => {
+     64|     process.env.INVENTORY_V2 = previousV2;
+     65|     await mongo.stop();
+       |                 ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  tests/integration/manual-booking.test.ts > legacy manual booking
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/manual-booking.test.ts:65:17
+     63|   afterAll(async () => {
+     64|     process.env.INVENTORY_V2 = previousV2;
+     65|     await mongo.stop();
+       |                 ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  tests/integration/payments-notifications.test.ts > payment ledger and notification outbox
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/payments-notifications.test.ts:102:17
+    100|
+    101|   afterAll(async () => {
+    102|     await mongo.stop();
+       |                 ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  tests/integration/phase-06c-publication.test.ts > phase 06c isolated publication
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/phase-06c-publication.test.ts:98:17
+     96|
+     97|   afterAll(async () => {
+     98|     await mongo.stop();
+       |                 ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration A legacy inventory
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration C shared inventory
+Error: Instance closed unexpectedly with code "48" and signal "null"
+ ❯ MongoInstance.closeHandler node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:639:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration A legacy inventory
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/phase-15-reconciliation.test.ts:73:17
+     71|
+     72|   afterAll(async () => {
+     73|     await mongo.stop();
+       |                 ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration C shared inventory
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/phase-15-reconciliation.test.ts:151:17
+    149|   afterAll(async () => {
+    150|     process.env.INVENTORY_V2 = previousV2;
+    151|     await mongo.stop();
+       |                 ^
+    152|   });
+    153|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 payment ledger reconciliation
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/phase-15-reconciliation.test.ts:308:17
+    306|
+    307|   afterAll(async () => {
+    308|     await mongo.stop();
+       |                 ^
+    309|   });
+    310|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+ FAIL  tests/integration/phase-15-reconciliation.test.ts > Phase 15 configuration B manual booking conflict
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/phase-15-reconciliation.test.ts:369:17
+    367|   afterAll(async () => {
+    368|     process.env.INVENTORY_V2 = previousV2;
+    369|     await mongo.stop();
+       |                 ^
+    370|   });
+    371|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/27]⎯
+
+ FAIL  tests/integration/physical-inventory-concurrency.test.ts > physical inventory concurrency
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/physical-inventory-concurrency.test.ts:45:15
+     43|
+     44|   afterAll(async () => {
+     45|     await ctx.stop();
+       |               ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/27]⎯
+
+ FAIL  tests/integration/public-booking-legacy.test.ts > legacy public booking compatibility
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/public-booking-legacy.test.ts:31:17
+     29|     process.env.PUBLIC_BOOKING_V2 = previousGate;
+     30|     process.env.INVENTORY_V2 = previousV2;
+     31|     await mongo.stop();
+       |                 ^
+     32|   });
+     33|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/27]⎯
+
+ FAIL  tests/integration/public-booking-v2.test.ts > isolated V2 public booking competition
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/public-booking-v2.test.ts:64:17
+     62|     process.env.PUBLIC_BOOKING_V2 = previousGate;
+     63|     process.env.INVENTORY_V2 = previousV2;
+     64|     await mongo.stop();
+       |                 ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/27]⎯
+
+ FAIL  tests/integration/public-booking.test.ts > public booking integration
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/public-booking.test.ts:63:17
+     61|     process.env.INVENTORY_V2 = previousV2;
+     62|     process.env.PUBLIC_RATE_PLANS = previousPlans;
+     63|     await mongo.stop();
+       |                 ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/27]⎯
+
+ FAIL  tests/integration/rate-plans.test.ts > rate plan persistence and preview
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/rate-plans.test.ts:98:17
+     96|
+     97|   afterAll(async () => {
+     98|     await mongo.stop();
+       |                 ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/27]⎯
+
+ FAIL  tests/integration/reservation-assignment.test.ts > reservation physical assignment
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/reservation-assignment.test.ts:134:17
+    132|   afterAll(async () => {
+    133|     process.env.INVENTORY_V2 = previousV2;
+    134|     await mongo.stop();
+       |                 ^
+    135|   });
+    136|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/27]⎯
+
+ FAIL  tests/integration/reservation-timeline-v2.test.ts > isolated V2 reservation timeline
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/reservation-timeline-v2.test.ts:119:17
+    117|   afterAll(async () => {
+    118|     process.env.INVENTORY_V2 = previousV2;
+    119|     await mongo.stop();
+       |                 ^
+    120|   });
+    121|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+
+ FAIL  tests/integration/reservation-timeline.test.ts > legacy reservation timeline
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/reservation-timeline.test.ts:101:17
+     99|   afterAll(async () => {
+    100|     process.env.INVENTORY_V2 = previousV2;
+    101|     await mongo.stop();
+       |                 ^
+    102|   });
+    103|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/27]⎯
+
+ FAIL  tests/integration/reservations.test.ts > reservation management
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/reservations.test.ts:97:17
+     95|
+     96|   afterAll(async () => {
+     97|     await mongo.stop();
+       |                 ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/27]⎯
+
+ FAIL  tests/integration/room-amenities.test.ts > room amenities catalog
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/room-amenities.test.ts:14:15
+     12|
+     13|   afterAll(async () => {
+     14|     await ctx.stop();
+       |               ^
+     15|   });
+     16|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/27]⎯
+
+ FAIL  tests/integration/room-units-bulk.test.ts > room units bulk
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/room-units-bulk.test.ts:36:15
+     34|
+     35|   afterAll(async () => {
+     36|     await ctx.stop();
+       |               ^
+     37|   });
+     38|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/27]⎯
+
+ FAIL  tests/integration/room-wizard-persistence.test.ts > room wizard persistence
+TypeError: Cannot read properties of undefined (reading 'stop')
+ ❯ tests/integration/room-wizard-persistence.test.ts:47:17
+     45|
+     46|   afterAll(async () => {
+     47|     await mongo.stop();
+       |                 ^
+     48|   });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/27]⎯
+
+
+ Test Files  22 failed (22)
+      Tests  109 skipped (109)
+   Start at  09:34:06
+   Duration  5.24s (import 54%, tests 42%, transform 3%, worker 1%)
+
+    Isolate  22 workers spawned · ~48ms startup each (spawn + environment, per file)
+             at least ~1000ms faster with isolate: false — reuses workers across files instead of one per file
+

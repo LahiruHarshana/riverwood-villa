@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useCallback, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Plus, X } from "lucide-react";
@@ -45,16 +45,21 @@ export function RoomForm({ defaultValues, onSubmit, isSubmitting }: RoomFormProp
     },
   });
 
-  const { register, handleSubmit, watch, setValue, formState: { errors } } = form;
-  const amenities = watch("amenities") || [];
-  const images = watch("images") || [];
-  const slugTouched = useRef(false);
+  const { register, handleSubmit, control, setValue, formState: { errors } } = form;
+  const amenities = useWatch({ control, name: "amenities" }) || [];
+  const images = useWatch({ control, name: "images" }) || [];
+  const [slugTouched, setSlugTouched] = useState(Boolean(defaultValues));
 
-  const addAmenity = useCallback((value: string) => {
-    if (value && !amenities.includes(value)) {
-      setValue("amenities", [...amenities, value]);
-    }
-  }, [amenities, setValue]);
+  const addAmenity = useCallback(
+    (value: string) => {
+      if (!value) return;
+      const current = form.getValues("amenities") || [];
+      if (!current.includes(value)) {
+        setValue("amenities", [...current, value]);
+      }
+    },
+    [form, setValue]
+  );
 
   const handleAmenityKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -80,6 +85,9 @@ export function RoomForm({ defaultValues, onSubmit, isSubmitting }: RoomFormProp
     return name.toLowerCase().replace(/\s+/g, "-");
   };
 
+  const nameField = register("name");
+  const slugField = register("slug");
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="admin-panel p-6 md:p-8">
@@ -92,13 +100,13 @@ export function RoomForm({ defaultValues, onSubmit, isSubmitting }: RoomFormProp
             <div>
               <label className="admin-field-label">Room name</label>
               <input
-                {...register("name", {
-                  onChange: (e) => {
-                    if (!defaultValues && !slugTouched.current) {
-                      setValue("slug", autoSlug(e.target.value));
-                    }
-                  },
-                })}
+                {...nameField}
+                onChange={(event) => {
+                  nameField.onChange(event);
+                  if (!defaultValues && !slugTouched) {
+                    setValue("slug", autoSlug(event.target.value));
+                  }
+                }}
                 className="admin-input"
                 placeholder="e.g. River View Suite"
               />
@@ -108,9 +116,11 @@ export function RoomForm({ defaultValues, onSubmit, isSubmitting }: RoomFormProp
             <div>
               <label className="admin-field-label">Slug</label>
               <input
-                {...register("slug", {
-                  onChange: () => { slugTouched.current = true; },
-                })}
+                {...slugField}
+                onChange={(event) => {
+                  slugField.onChange(event);
+                  setSlugTouched(true);
+                }}
                 className="admin-input"
                 placeholder="e.g. river-view-suite"
               />

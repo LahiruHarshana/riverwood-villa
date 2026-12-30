@@ -1,0 +1,144 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:phase15b
+> node scripts/run-phase15b-e2e.mjs
+
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[WebServer] Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+[WebServer]   npx update-browserslist-db@latest
+[WebServer]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+Running 9 tests using 1 worker
+
+(node:63156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  1 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  -  2 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  3 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:63175) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  4 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  -  5 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  6 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:63194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  7 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  -  8 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="rooms/page...">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <RoomsPage>
+[WebServer]         <MarketingShell>
+[WebServer]           <div className="marketing-...">
+[WebServer]             <SiteHeader>
+[WebServer]             <script>
+[WebServer]             <main>
+[WebServer]               <section>
+[WebServer]               <section>
+[WebServer]               <section>
+[WebServer]               <section>
+[WebServer]               <section className="mp-booking..." id="availability" data-reveal={true}>
+[WebServer]                 <div>
+[WebServer]                 <Suspense fallback={{...}}>
+[WebServer]                   <BookingSearch eyebrow="Direct ava..." title="Choose you...">
+[WebServer]                     <div className="ms">
+[WebServer]                       <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div>
+[WebServer]                         <div className="ms-date-grid">
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                         ...
+[WebServer]               ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+  ✓  9 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay (564ms)
+
+  8 skipped
+  1 passed (6.1s)
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[WebServer] Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+[WebServer]   npx update-browserslist-db@latest
+[WebServer]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+Running 9 tests using 1 worker
+
+(node:63341) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable (2.1s)
+  -  2 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  3 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:63369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable (841ms)
+  -  5 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  6 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:63698) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable (841ms)
+  -  8 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  9 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+
+  6 skipped
+  3 passed (8.4s)
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:63804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  1 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  ✓  2 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable (2.4s)
+  -  3 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:63854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  4 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  ✓  5 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable (863ms)
+  -  6 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:63912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  7 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  ✓  8 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:73:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable (1.1s)
+  -  9 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:99:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+
+  6 skipped
+  3 passed (8.9s)

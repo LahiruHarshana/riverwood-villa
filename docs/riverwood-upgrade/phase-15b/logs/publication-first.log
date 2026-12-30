@@ -1,0 +1,38 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:publication
+> PLAYWRIGHT_CHANNEL=chrome playwright test -c playwright.publication.config.ts
+
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 18 tests using 1 worker
+
+(node:67704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] Image with src "/villa/villa-bedroom-canopy.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+[WebServer] Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+  ✓   1 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:106:7 › Phase 06C real publication › scenario A publishes through real APIs and MongoDB (6.5s)
+[WebServer] [browser] Image with src "/villa/villa-bedroom-canopy.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+[WebServer] Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+  ✓   2 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:141:7 › Phase 06C real publication › scenario B edits a published room without leaking draft values (6.2s)
+  ✓   3 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:187:7 › Phase 06C real publication › scenario C shows a visible publication blocker (3.1s)
+  ✓   4 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:202:7 › Phase 06C real publication › scenario D blocks multi-unit publication while V2 is disabled (3.2s)
+  ✓   5 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:218:7 › Phase 06C real publication › scenario E reports a stale draft version (4.4s)
+  ✓   6 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:244:7 › Phase 06C real publication › scenario F rejects a duplicate slug (4.0s)
+  ✓   7 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:261:7 › Phase 06C real publication › scenario G rolls back a failed publication (4.1s)
+  ✓   8 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:287:7 › Phase 06C real publication › captures remaining functional screenshots from isolated data (11.5s)
+  -   9 [desktop-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:400:7 › Phase 06C real publication › captures mobile wizard states
+(node:67971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  10 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:106:7 › Phase 06C real publication › scenario A publishes through real APIs and MongoDB
+  -  11 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:141:7 › Phase 06C real publication › scenario B edits a published room without leaking draft values
+  -  12 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:187:7 › Phase 06C real publication › scenario C shows a visible publication blocker
+  -  13 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:202:7 › Phase 06C real publication › scenario D blocks multi-unit publication while V2 is disabled
+  -  14 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:218:7 › Phase 06C real publication › scenario E reports a stale draft version
+  -  15 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:244:7 › Phase 06C real publication › scenario F rejects a duplicate slug
+  -  16 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:261:7 › Phase 06C real publication › scenario G rolls back a failed publication
+  -  17 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:287:7 › Phase 06C real publication › captures remaining functional screenshots from isolated data
+  ✓  18 [mobile-chrome] › tests/e2e/phase-06c-real-publication.spec.ts:400:7 › Phase 06C real publication › captures mobile wizard states (3.9s)
+
+  9 skipped
+  9 passed (52.5s)

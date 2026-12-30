@@ -1,0 +1,19 @@
+# Screenshot index — phase-06
+
+- **01-room-details-populated.png** — SHA-256: `e7580408113179d0106b9379be01c5f57ae773ced2134011822e4e5f242c4e64`
+- **02-bedroom-configuration.png** — SHA-256: `a5b6473ef0c56c0df73020321a50aa0f51dfe3c20dade281d75e99fa49482927`
+- **05-bathroom-configuration.png** — SHA-256: `ddb945025d01391ba63cf736a2c0156a5848ee80a057ee9035f89471be0dcd5f`
+- **07-amenities-categories.png** — SHA-256: `3dc32aa51b63fe8b13918e8b7f3348c098dc250fc2ab7df067f7b15ce6bd4491`
+- **08-amenities-selected.png** — SHA-256: `9801874703a65765852a45ada93917b75e824d00ed77eb955ad5f3690502a115`
+- **09-amenities-search.png** — SHA-256: `67fb2156a03413f38e7dd69fdfb7b239667936421a1361102af4a29ee1c0b1ae`
+- **11-amenities-management.png** — SHA-256: `326a7400bd71b65aae6802fdacb7bd94938a5ba7948bc82b2e0a93daae44afda`
+- **12-photo-gallery-populated.png** — SHA-256: `f7a0ba3a8a8830b53bd57a495f32141a720d0163e80e7a021caabc108bb091e8`
+- **18-physical-room-generation.png** — SHA-256: `c7651c765d3f0f8a5d8210e60b420e73f6d10eb285b70f474138b5f3c447c23c`
+- **20-pricing-populated.png** — SHA-256: `fb60afdffe65b076a09bd8d2668d3ebd5de138014087a30dfd9d496c9965222d`
+- **21-review-complete.png** — SHA-256: `232a21e08d7e49c7b56c58218fdcb8abf9f4bf8e99562171fbb21a44ac59bff1`
+- **22-review-validation.png** — SHA-256: `670436149590a1d54eee9ce561920997a38cc5c321e2d2a9dc1a6dfea867c77f`
+- **23-guest-preview-desktop.png** — SHA-256: `bde251b0c7f3f45d5efdf730ac5f9b2875dcbac8a9979899579cc06843285ea0`
+- **24-guest-preview-mobile.png** — SHA-256: `13fa55ab0b4d57c17e1a5c6c3772afea4ec45ec369cdd6c3d692a4c5fbce06dc`
+- **29-mobile-room-details.png** — SHA-256: `42a9e03beb982e6aeddc515d4b37045f074ec396cee2aa931d20ea18a6dbb28e`
+- **30-mobile-bedroom-configuration.png** — SHA-256: `f3bc6550b3f4afd2a20c4a5b00b904e7983c01fb7350e2d6ee8a5e35a1ae3a25`
+- **37-tablet-wizard.png** — SHA-256: `1a1732b672d7d6748130cb663be26d8bd28bb3546446f52c7ad025b3ccabe327`

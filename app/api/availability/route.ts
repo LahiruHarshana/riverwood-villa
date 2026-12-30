@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
+import { isInventoryV2Enabled } from "@/lib/config/inventory-mode";
+import { isPublicBookingV2Enabled } from "@/lib/config/public-booking-mode";
+import { isDomainError } from "@/lib/domain/errors";
 import { getMongoDb } from "@/lib/mongodb";
+import { searchPublicAvailability } from "@/lib/services/public-booking";
 
 export const runtime = "nodejs";
 
@@ -59,6 +63,22 @@ type RoomBlockDocument = {
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
+    if (isPublicBookingV2Enabled() || isInventoryV2Enabled()) {
+      const db = await getMongoDb();
+      const result = await searchPublicAvailability(db, {
+        checkIn: searchParams.get("checkIn") || "",
+        checkOut: searchParams.get("checkOut") || "",
+        guests: searchParams.get("guests") ? Number(searchParams.get("guests")) : undefined,
+        adults: searchParams.get("adults") ? Number(searchParams.get("adults")) : undefined,
+        children: searchParams.get("children") ? Number(searchParams.get("children")) : undefined,
+        infants: searchParams.get("infants") ? Number(searchParams.get("infants")) : undefined,
+        bookingMode: searchParams.get("mode") === "villa" || searchParams.get("mode") === "entire_villa" ? "entire_villa" : "rooms",
+        quantity: searchParams.get("rooms") ? Number(searchParams.get("rooms")) : 1,
+        currency: searchParams.get("currency") || undefined,
+      });
+      return NextResponse.json(result);
+    }
+
     const checkIn = parseStayDate(searchParams.get("checkIn") || "");
     const checkOut = parseStayDate(searchParams.get("checkOut") || "");
     const guests = Number(searchParams.get("guests") || "1");
@@ -116,6 +136,8 @@ export async function GET(request: NextRequest) {
           total: pricePerNight * nights,
           currency: room.currency || process.env.NEXT_PUBLIC_BOOKING_CURRENCY || "USD",
           maxGuests: Number(room.maxGuests || 1),
+          maxGuestsPerRoom: Number(room.maxGuests || 1),
+          availableUnitCount: 1,
           bedrooms: Number(room.bedrooms || 1),
           bathrooms: Number(room.bathrooms || 1),
           amenities: Array.isArray(room.amenities) ? room.amenities : [],
@@ -138,6 +160,9 @@ export async function GET(request: NextRequest) {
       rooms,
     });
   } catch (error) {
+    if (isDomainError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.httpStatus });
+    }
     console.error("Availability lookup failed:", error);
     return NextResponse.json({ error: "Failed to load room availability." }, { status: 500 });
   }

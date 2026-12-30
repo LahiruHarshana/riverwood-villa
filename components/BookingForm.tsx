@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Room } from "@/lib/firestore/rooms";
@@ -32,12 +32,12 @@ export function BookingForm({ rooms }: BookingFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [bookingData, setBookingData] = useState<BookingFormValues | null>(null);
 
-  const { register, handleSubmit, watch, formState: { errors } } = useForm<BookingFormValues>({
+  const { register, handleSubmit, control, formState: { errors } } = useForm<BookingFormValues>({
     resolver: zodResolver(bookingFormSchema),
     defaultValues: { guests: 1 },
   });
 
-  const selectedRoomId = watch("roomId");
+  const selectedRoomId = useWatch({ control, name: "roomId" });
   const selectedRoom = rooms.find((r) => r.id === selectedRoomId);
 
   const onSubmit = async (data: BookingFormValues) => {

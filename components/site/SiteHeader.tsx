@@ -2,18 +2,37 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { mainNavigation } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState(pathname);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
-  useEffect(() => setOpen(false), [pathname]);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    if (open) setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   return (
-    <header className="mp-header">
+    <header className={`mp-header ${open ? "is-menu-open" : ""}`}>
       <Link className="mp-brand" href="/" aria-label="Riverwood Villa Weligama home">
         <span>Riverwood</span>
         <small>Villa Weligama</small>
@@ -42,13 +61,22 @@ export function SiteHeader() {
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
 
-      <div className={`mp-mobile-panel ${open ? "is-open" : ""}`} id="mobile-navigation">
-        <nav aria-label="Mobile navigation">
-          <Link href="/">Home</Link>
-          {mainNavigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
-          <Link href="/#book">Book your stay</Link>
-        </nav>
-      </div>
+      {mounted
+        ? createPortal(
+            <div className={`mp-mobile-panel ${open ? "is-open" : ""}`} id="mobile-navigation" aria-hidden={!open}>
+              <nav aria-label="Mobile navigation">
+                <Link href="/">Home</Link>
+                {mainNavigation.map((item) => (
+                  <Link href={item.href} key={item.href}>
+                    {item.label}
+                  </Link>
+                ))}
+                <Link href="/#book">Book your stay</Link>
+              </nav>
+            </div>,
+            document.body
+          )
+        : null}
     </header>
   );
 }

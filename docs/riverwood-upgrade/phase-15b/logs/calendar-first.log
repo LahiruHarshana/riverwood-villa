@@ -1,0 +1,19 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:calendar
+> PLAYWRIGHT_CHANNEL=chrome playwright test -c playwright.calendar.config.ts
+
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 4 tests using 1 worker
+
+(node:68070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-08-real-calendar.spec.ts:93:7 › Phase 08 real calendar › rejects unauthenticated calendar access (413ms)
+  ✓  2 [desktop-chrome] › tests/e2e/phase-08-real-calendar.spec.ts:98:7 › Phase 08 real calendar › operates the rates and availability calendar against isolated MongoDB (9.1s)
+(node:68160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [mobile-chrome] › tests/e2e/phase-08-real-calendar.spec.ts:93:7 › Phase 08 real calendar › rejects unauthenticated calendar access (16ms)
+  ✓  4 [mobile-chrome] › tests/e2e/phase-08-real-calendar.spec.ts:98:7 › Phase 08 real calendar › operates the rates and availability calendar against isolated MongoDB (1.8s)
+
+  4 passed (14.7s)

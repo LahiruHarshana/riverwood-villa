@@ -1,0 +1,10 @@
+{
+  "database": "riverwood_test_inventory_phase15_migration_1798301535612",
+  "dryRunExit": 0,
+  "applyExit": 0,
+  "dryRun": "{\n  \"dryRun\": true,\n  \"database\": \"riverwood_test_inventory_phase15_migration_1798301535612\",\n  \"matched\": 2,\n  \"missingRoomType\": [],\n  \"missingUnit\": [],\n  \"ambiguous\": [],\n  \"orphans\": [],\n  \"missingBookings\": [],\n  \"duplicateUnitNights\": [],\n  \"conflicts\": [],\n  \"countMismatches\": [],\n  \"wouldInsert\": 2,\n  \"unchanged\": 0,\n  \"activeLegacyBlocks\": 2,\n  \"activeInventoryNights\": 0,\n  \"inserted\": 0,\n  \"before\": {\n    \"roomBlocks\": 2,\n    \"inventoryNights\": 0\n  },\n  \"after\": {\n    \"roomBlocks\": 2,\n    \"inventoryNights\": 0\n  }\n}\n",
+  "apply": "{\n  \"dryRun\": false,\n  \"database\": \"riverwood_test_inventory_phase15_migration_1798301535612\",\n  \"matched\": 2,\n  \"missingRoomType\": [],\n  \"missingUnit\": [],\n  \"ambiguous\": [],\n  \"orphans\": [],\n  \"missingBookings\": [],\n  \"duplicateUnitNights\": [],\n  \"conflicts\": [],\n  \"countMismatches\": [],\n  \"wouldInsert\": 0,\n  \"unchanged\": 2,\n  \"activeLegacyBlocks\": 2,\n  \"activeInventoryNights\": 2,\n  \"inserted\": 2,\n  \"before\": {\n    \"roomBlocks\": 2,\n    \"inventoryNights\": 0\n  },\n  \"after\": {\n    \"roomBlocks\": 2,\n    \"inventoryNights\": 2\n  }\n}\n",
+  "legacyActiveBlocks": 2,
+  "v2ActiveNights": 2,
+  "note": "Legacy roomBlocks and V2 inventoryNights are migration evidence only and are not summed as sellable capacity."
+}

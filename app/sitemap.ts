@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { BLOG_SLUG, blogMeta } from "@/lib/blog/weligama-travel-guide";
-import { getPublicRooms } from "@/lib/public-rooms";
+import { getPublicRoomsForSitemap } from "@/lib/public-rooms";
 import { site } from "@/lib/site";
+import { loadRoomsForSitemap, roomSitemapEntries } from "@/lib/sitemap-rooms";
 
 const staticPages: MetadataRoute.Sitemap = [
   {
@@ -55,19 +56,11 @@ const staticPages: MetadataRoute.Sitemap = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  let roomEntries: MetadataRoute.Sitemap = [];
-
   try {
-    const rooms = await getPublicRooms();
-    roomEntries = rooms.map((room) => ({
-      url: `${site.url}/rooms/${room.slug}`,
-      lastModified: new Date("2026-08-17"),
-      changeFrequency: "weekly" as const,
-      priority: 0.88,
-    }));
+    const rooms = await loadRoomsForSitemap(() => getPublicRoomsForSitemap());
+    return [...staticPages, ...roomSitemapEntries(rooms, site.url)];
   } catch (error) {
     console.error("Sitemap room lookup failed:", error);
+    throw error;
   }
-
-  return [...staticPages, ...roomEntries];
 }

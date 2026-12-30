@@ -1,0 +1,20 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:booking-settings
+> PLAYWRIGHT_CHANNEL=chrome playwright test -c playwright.booking-settings.config.ts
+
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 4 tests using 1 worker
+
+(node:69288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-12-real-booking-settings.spec.ts:42:7 › Phase 12 real booking settings › desktop booking settings (3.4s)
+  -  2 [desktop-chrome] › tests/e2e/phase-12-real-booking-settings.spec.ts:88:7 › Phase 12 real booking settings › mobile booking settings
+(node:69347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  3 [mobile-chrome] › tests/e2e/phase-12-real-booking-settings.spec.ts:42:7 › Phase 12 real booking settings › desktop booking settings
+  ✓  4 [mobile-chrome] › tests/e2e/phase-12-real-booking-settings.spec.ts:88:7 › Phase 12 real booking settings › mobile booking settings (1.2s)
+
+  2 skipped
+  2 passed (8.1s)

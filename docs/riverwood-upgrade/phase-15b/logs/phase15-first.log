@@ -1,0 +1,1063 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:phase15
+> node scripts/run-phase15-e2e.mjs
+
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:70418) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (1.5s)
+[WebServer] [browser] Encountered two children with the same key, `/villa/villa-hero.webp-River`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section className="hero" aria-labelledby="hero-title" data-theme="dark">
+[WebServer]               <HeroCarousel>
+[WebServer]               <div>
+[WebServer]               <div className="hero-booki..." id="hero-booking">
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch variant="hero" eyebrow="Riverwood ..." title="Book direct">
+[WebServer]                     <div className="ms-hero" data-ready={false}>
+[WebServer]                       <div>
+[WebServer]                       <form className="ms-hero-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div className="ms-hero-fi...">
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           ...
+[WebServer]                         ...
+[WebServer]                       ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <PublicRoomsSection>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section id="book" className="booking-se..." data-theme="light" data-bg="#FFFFFF" data-chapter="08" ...>
+[WebServer]               <div className="booking-copy">
+[WebServer]                 <span>
+[WebServer]                 <h2>
+[WebServer]                 <p>
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch>
+[WebServer]                     <div className="ms">
+[WebServer]                       <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div>
+[WebServer]                         <div className="ms-date-grid">
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                         ...
+[WebServer]               ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+  ✓  2 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (3.5s)
+  -  3 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+(node:70443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (237ms)
+[WebServer] [browser] Encountered two children with the same key, `/villa/villa-hero.webp-River`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section className="hero" aria-labelledby="hero-title" data-theme="dark">
+[WebServer]               <HeroCarousel>
+[WebServer]               <div>
+[WebServer]               <div className="hero-booki..." id="hero-booking">
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch variant="hero" eyebrow="Riverwood ..." title="Book direct">
+[WebServer]                     <div className="ms-hero" data-ready={false}>
+[WebServer]                       <div>
+[WebServer]                       <form className="ms-hero-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div className="ms-hero-fi...">
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           ...
+[WebServer]                         ...
+[WebServer]                       ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+[WebServer]       <RedirectBoundary>
+[WebServer]         <RedirectErrorBoundary router={{...}}>
+[WebServer]           <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+[WebServer]             <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]               <SegmentTrieNode>
+[WebServer]               <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]                 <Home params={Promise} searchParams={Promise}>
+[WebServer]                   <main id="home" className="rv-page">
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <header>
+[WebServer]                     <aside>
+[WebServer]                     <StickyBookingBar>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <PublicRoomsSection>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section id="book" className="booking-se..." data-theme="light" data-bg="#FFFFFF" data-chapter="08" ...>
+[WebServer]                       <div className="booking-copy">
+[WebServer]                         <span>
+[WebServer]                         <h2>
+[WebServer]                         <p>
+[WebServer]                         <Suspense fallback={null}>
+[WebServer]                           <BookingSearch>
+[WebServer]                             <div
+[WebServer]                               className="ms"
+[WebServer] -                             style={{translate:"none",rotate:"none",scale:"none",opacity:"0",visibility:"hidden",transform:"translate(..."}}
+[WebServer]                             >
+[WebServer]                               <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                                 <div>
+[WebServer]                                 <div className="ms-date-grid">
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-26"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-in date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-27"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-out date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                 ...
+[WebServer]                       ...
+[WebServer]                     ...
+[WebServer]             ...
+[WebServer]           ...
+[WebServer]  
+  ✓  5 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (3.6s)
+  -  6 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+(node:70478) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (293ms)
+[WebServer] [browser] Encountered two children with the same key, `/villa/villa-hero.webp-River`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section className="hero" aria-labelledby="hero-title" data-theme="dark">
+[WebServer]               <HeroCarousel>
+[WebServer]               <div>
+[WebServer]               <div className="hero-booki..." id="hero-booking">
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch variant="hero" eyebrow="Riverwood ..." title="Book direct">
+[WebServer]                     <div className="ms-hero" data-ready={false}>
+[WebServer]                       <div>
+[WebServer]                       <form className="ms-hero-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div className="ms-hero-fi...">
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           ...
+[WebServer]                         ...
+[WebServer]                       ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+[WebServer]       <RedirectBoundary>
+[WebServer]         <RedirectErrorBoundary router={{...}}>
+[WebServer]           <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+[WebServer]             <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]               <SegmentTrieNode>
+[WebServer]               <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]                 <Home params={Promise} searchParams={Promise}>
+[WebServer]                   <main id="home" className="rv-page">
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <header>
+[WebServer]                     <aside>
+[WebServer]                     <StickyBookingBar>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <PublicRoomsSection>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section id="book" className="booking-se..." data-theme="light" data-bg="#FFFFFF" data-chapter="08" ...>
+[WebServer]                       <div className="booking-copy">
+[WebServer]                         <span>
+[WebServer]                         <h2>
+[WebServer]                         <p>
+[WebServer]                         <Suspense fallback={null}>
+[WebServer]                           <BookingSearch>
+[WebServer]                             <div
+[WebServer]                               className="ms"
+[WebServer] -                             style={{translate:"none",rotate:"none",scale:"none",opacity:"0",visibility:"hidden",transform:"translate(..."}}
+[WebServer]                             >
+[WebServer]                               <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                                 <div>
+[WebServer]                                 <div className="ms-date-grid">
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-26"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-in date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-27"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-out date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                 ...
+[WebServer]                       ...
+[WebServer]                     ...
+[WebServer]             ...
+[WebServer]           ...
+[WebServer]  
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="rooms/page...">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <RoomsPage>
+[WebServer]         <MarketingShell>
+[WebServer]           <div className="marketing-...">
+[WebServer]             <SiteHeader>
+[WebServer]             <script>
+[WebServer]             <main>
+[WebServer]               <section>
+[WebServer]               <section>
+[WebServer]               <section>
+[WebServer]               <section>
+[WebServer]               <section className="mp-booking..." id="availability" data-reveal={true}>
+[WebServer]                 <div>
+[WebServer]                 <Suspense fallback={{...}}>
+[WebServer]                   <BookingSearch eyebrow="Direct ava..." title="Choose you...">
+[WebServer]                     <div className="ms">
+[WebServer]                       <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div>
+[WebServer]                         <div className="ms-date-grid">
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                         ...
+[WebServer]               ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+  ✓  8 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (4.8s)
+  -  9 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+
+  3 skipped
+  6 passed (19.8s)
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:70544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (896ms)
+  ✓  2 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (12.3s)
+  ✓  3 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form (653ms)
+(node:71176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (285ms)
+  ✓  5 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (5.8s)
+  -  6 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+(node:71384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (363ms)
+  ✓  8 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (8.3s)
+  -  9 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+
+  2 skipped
+  7 passed (35.1s)
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:71671) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (1.3s)
+  ✓  2 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (9.1s)
+  -  3 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+(node:71911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (259ms)
+  ✓  5 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (5.6s)
+  -  6 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+(node:72115) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (337ms)
+  ✓  8 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (8.0s)
+  -  9 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+
+  3 skipped
+  6 passed (31.1s)
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:72419) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (1.2s)
+[WebServer] [browser] Encountered two children with the same key, `/villa/villa-hero.webp-River`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section className="hero" aria-labelledby="hero-title" data-theme="dark">
+[WebServer]               <HeroCarousel>
+[WebServer]               <div>
+[WebServer]               <div className="hero-booki..." id="hero-booking">
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch variant="hero" eyebrow="Riverwood ..." title="Book direct">
+[WebServer]                     <div className="ms-hero" data-ready={false}>
+[WebServer]                       <div>
+[WebServer]                       <form className="ms-hero-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div className="ms-hero-fi...">
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           ...
+[WebServer]                         ...
+[WebServer]                       ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <PublicRoomsSection>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section>
+[WebServer]             <section id="book" className="booking-se..." data-theme="light" data-bg="#FFFFFF" data-chapter="08" ...>
+[WebServer]               <div className="booking-copy">
+[WebServer]                 <span>
+[WebServer]                 <h2>
+[WebServer]                 <p>
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch>
+[WebServer]                     <div className="ms">
+[WebServer]                       <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div>
+[WebServer]                         <div className="ms-date-grid">
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-field-c...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                         ...
+[WebServer]               ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+  ✓  2 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (4.5s)
+  -  3 [desktop-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+(node:72824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (253ms)
+[WebServer] [browser] Encountered two children with the same key, `/villa/villa-hero.webp-River`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section className="hero" aria-labelledby="hero-title" data-theme="dark">
+[WebServer]               <HeroCarousel>
+[WebServer]               <div>
+[WebServer]               <div className="hero-booki..." id="hero-booking">
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch variant="hero" eyebrow="Riverwood ..." title="Book direct">
+[WebServer]                     <div className="ms-hero" data-ready={false}>
+[WebServer]                       <div>
+[WebServer]                       <form className="ms-hero-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div className="ms-hero-fi...">
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           ...
+[WebServer]                         ...
+[WebServer]                       ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+[WebServer]       <RedirectBoundary>
+[WebServer]         <RedirectErrorBoundary router={{...}}>
+[WebServer]           <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+[WebServer]             <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]               <SegmentTrieNode>
+[WebServer]               <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]                 <Home params={Promise} searchParams={Promise}>
+[WebServer]                   <main id="home" className="rv-page">
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <header>
+[WebServer]                     <aside>
+[WebServer]                     <StickyBookingBar>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <PublicRoomsSection>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section id="book" className="booking-se..." data-theme="light" data-bg="#FFFFFF" data-chapter="08" ...>
+[WebServer]                       <div className="booking-copy">
+[WebServer]                         <span>
+[WebServer]                         <h2>
+[WebServer]                         <p>
+[WebServer]                         <Suspense fallback={null}>
+[WebServer]                           <BookingSearch>
+[WebServer]                             <div
+[WebServer]                               className="ms"
+[WebServer] -                             style={{translate:"none",rotate:"none",scale:"none",opacity:"0",visibility:"hidden",transform:"translate(..."}}
+[WebServer]                             >
+[WebServer]                               <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                                 <div>
+[WebServer]                                 <div className="ms-date-grid">
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-26"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-in date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-27"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-out date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                 ...
+[WebServer]                       ...
+[WebServer]                     ...
+[WebServer]             ...
+[WebServer]           ...
+[WebServer]  
+  ✓  5 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (3.6s)
+  -  6 [tablet-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+(node:72851) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:92:7 › Phase 15 isolated QA › records environment flags and rejects unauthenticated admin APIs (293ms)
+[WebServer] [browser] Encountered two children with the same key, `/villa/villa-hero.webp-River`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]       <SegmentTrieNode>
+[WebServer]       <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]         <Home params={Promise} searchParams={Promise}>
+[WebServer]           <main id="home" className="rv-page">
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <div>
+[WebServer]             <header>
+[WebServer]             <aside>
+[WebServer]             <StickyBookingBar>
+[WebServer]             <section className="hero" aria-labelledby="hero-title" data-theme="dark">
+[WebServer]               <HeroCarousel>
+[WebServer]               <div>
+[WebServer]               <div className="hero-booki..." id="hero-booking">
+[WebServer]                 <Suspense fallback={null}>
+[WebServer]                   <BookingSearch variant="hero" eyebrow="Riverwood ..." title="Book direct">
+[WebServer]                     <div className="ms-hero" data-ready={false}>
+[WebServer]                       <div>
+[WebServer]                       <form className="ms-hero-card" onSubmit={function handleSubmit}>
+[WebServer]                         <div className="ms-hero-fi...">
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-26"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-in date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           <label className="ms-hero-field">
+[WebServer]                             <span>
+[WebServer]                             <span className="ms-hero-fi...">
+[WebServer]                               <CalendarDays>
+[WebServer]                               <input
+[WebServer]                                 type="date"
+[WebServer]                                 value=""
+[WebServer]                                 min="2026-12-27"
+[WebServer]                                 onChange={function onChange}
+[WebServer]                                 aria-label="Check-out date"
+[WebServer]                                 required={true}
+[WebServer] -                               style={{caret-color:"transparent"}}
+[WebServer]                               >
+[WebServer]                           ...
+[WebServer]                         ...
+[WebServer]                       ...
+[WebServer]             ...
+[WebServer]     ...
+[WebServer]  
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+[WebServer]       <RedirectBoundary>
+[WebServer]         <RedirectErrorBoundary router={{...}}>
+[WebServer]           <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+[WebServer]             <SegmentViewNode type="page" pagePath="page.tsx">
+[WebServer]               <SegmentTrieNode>
+[WebServer]               <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+[WebServer]                 <Home params={Promise} searchParams={Promise}>
+[WebServer]                   <main id="home" className="rv-page">
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <div>
+[WebServer]                     <header>
+[WebServer]                     <aside>
+[WebServer]                     <StickyBookingBar>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <PublicRoomsSection>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section>
+[WebServer]                     <section id="book" className="booking-se..." data-theme="light" data-bg="#FFFFFF" data-chapter="08" ...>
+[WebServer]                       <div className="booking-copy">
+[WebServer]                         <span>
+[WebServer]                         <h2>
+[WebServer]                         <p>
+[WebServer]                         <Suspense fallback={null}>
+[WebServer]                           <BookingSearch>
+[WebServer]                             <div
+[WebServer]                               className="ms"
+[WebServer] -                             style={{translate:"none",rotate:"none",scale:"none",opacity:"0",visibility:"hidden",transform:"translate(..."}}
+[WebServer]                             >
+[WebServer]                               <form className="ms-card" onSubmit={function handleSubmit}>
+[WebServer]                                 <div>
+[WebServer]                                 <div className="ms-date-grid">
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-26"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-in date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                   <label className="ms-field">
+[WebServer]                                     <span>
+[WebServer]                                     <span className="ms-field-c...">
+[WebServer]                                       <CalendarDays>
+[WebServer]                                       <input
+[WebServer]                                         type="date"
+[WebServer]                                         value=""
+[WebServer]                                         min="2026-12-27"
+[WebServer]                                         onChange={function onChange}
+[WebServer]                                         aria-label="Check-out date"
+[WebServer]                                         required={true}
+[WebServer] -                                       style={{caret-color:"transparent"}}
+[WebServer]                                       >
+[WebServer]                                 ...
+[WebServer]                       ...
+[WebServer]                     ...
+[WebServer]             ...
+[WebServer]           ...
+[WebServer]  
+  ✓  8 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:114:7 › Phase 15 isolated QA › covers the configured public or admin journey (4.7s)
+  -  9 [mobile-chrome] › tests/e2e/phase-15-qa.spec.ts:284:7 › Phase 15 isolated QA › supports keyboard focus on the login form
+
+  3 skipped
+  6 passed (20.7s)

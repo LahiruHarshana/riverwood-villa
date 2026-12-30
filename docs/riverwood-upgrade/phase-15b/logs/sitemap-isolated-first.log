@@ -1,0 +1,15 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:sitemap:isolated
+> node scripts/verify-isolated-sitemap.mjs
+
+file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/verify-isolated-sitemap.mjs:41
+  throw new Error(`Timed out waiting for ${url}`);
+        ^
+
+Error: Timed out waiting for http://127.0.0.1:62388/admin/login
+    at waitFor (file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/verify-isolated-sitemap.mjs:41:9)
+    at async withNext (file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/verify-isolated-sitemap.mjs:70:5)
+    at async file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/verify-isolated-sitemap.mjs:115:5
+
+Node.js v24.19.0

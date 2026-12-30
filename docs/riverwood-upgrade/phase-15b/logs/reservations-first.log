@@ -1,0 +1,49 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:reservations
+> PLAYWRIGHT_CHANNEL=chrome playwright test -c playwright.reservations.config.ts
+
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 4 tests using 1 worker
+
+(node:68216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chrome] › tests/e2e/phase-09-real-reservations.spec.ts:40:7 › Phase 09 real reservation management › desktop reservation operations (3.0m)
+(node:68827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  2 [desktop-chrome] › tests/e2e/phase-09-real-reservations.spec.ts:100:7 › Phase 09 real reservation management › mobile reservation details
+(node:68842) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  3 [mobile-chrome] › tests/e2e/phase-09-real-reservations.spec.ts:40:7 › Phase 09 real reservation management › desktop reservation operations
+  ✓  4 [mobile-chrome] › tests/e2e/phase-09-real-reservations.spec.ts:100:7 › Phase 09 real reservation management › mobile reservation details (2.2s)
+
+
+  1) [desktop-chrome] › tests/e2e/phase-09-real-reservations.spec.ts:40:7 › Phase 09 real reservation management › desktop reservation operations 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.fill: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder(/search guest/i)
+
+
+      52 |     await shot(page, "01-reservation-list.png");
+      53 |
+    > 54 |     await page.getByPlaceholder(/search guest/i).fill("RW-ISO-PENDING");
+         |                                                  ^
+      55 |     await expect(page).toHaveURL(/q=RW-ISO-PENDING/);
+      56 |     await page.getByLabel("Arrival from").fill("2026-09-10");
+      57 |     await expect(page).toHaveURL(/arrivalFrom=2026-09-10/);
+        at /Users/lahiruharshanajayasinghe/Documents/riverwood-villa/tests/e2e/phase-09-real-reservations.spec.ts:54:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/phase-09-real-reservations-38a2d-ktop-reservation-operations-desktop-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/phase-09-real-reservations-38a2d-ktop-reservation-operations-desktop-chrome/error-context.md
+
+  1 failed
+    [desktop-chrome] › tests/e2e/phase-09-real-reservations.spec.ts:40:7 › Phase 09 real reservation management › desktop reservation operations 
+  2 skipped
+  1 passed (3.1m)

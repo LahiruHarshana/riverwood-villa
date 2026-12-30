@@ -1,0 +1,150 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:sitemap:isolated
+> node scripts/verify-isolated-sitemap.mjs
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:49902
+- Network:       http://192.168.1.179:49902
+- Environments: .env
+✓ Ready in 169ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ GET /admin/login 200 in 1845ms (next.js: 1269ms, proxy.ts: 69ms, application-code: 506ms)
+ GET /sitemap.xml 200 in 279ms (next.js: 253ms, application-code: 26ms)
+[?25h
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:49918
+- Network:       http://192.168.1.179:49918
+- Environments: .env
+✓ Ready in 154ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ GET /admin/login 200 in 1363ms (next.js: 935ms, proxy.ts: 51ms, application-code: 377ms)
+ GET /sitemap.xml 200 in 215ms (next.js: 190ms, application-code: 25ms)
+[?25h
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:49929
+- Network:       http://192.168.1.179:49929
+- Environments: .env
+✓ Ready in 212ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ GET /admin/login 200 in 1437ms (next.js: 900ms, proxy.ts: 50ms, application-code: 488ms)
+Sitemap room lookup failed: MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:1
+    at <unknown> (MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:1)
+    at async getMongoDb (lib/mongodb.ts:60:18)
+    at async getPublicRoomsForSitemap (lib/public-rooms.ts:87:14)
+    at async loadRoomsForSitemap (lib/sitemap-rooms.ts:29:12)
+    at async sitemap (app/sitemap.ts:60:19)
+    at async GET (app/sitemap--route-entry.js:14:18)
+  58 |
+  59 | export async function getMongoDb(): Promise<Db> {
+> 60 |   const client = await clientPromise;
+     |                  ^
+  61 |   return client.db(dbName);
+  62 | }
+  63 | {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Unknown',
+    servers: Map(1) { '127.0.0.1:1' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: connect ECONNREFUSED 127.0.0.1:1
+      at <unknown> (MongoNetworkError: connect ECONNREFUSED 127.0.0.1:1) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:1
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:1) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 1
+    }
+  }
+}
+⨯ MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:1
+    at <unknown> (MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:1)
+    at async getMongoDb (lib/mongodb.ts:60:18)
+    at async getPublicRoomsForSitemap (lib/public-rooms.ts:87:14)
+    at async loadRoomsForSitemap (lib/sitemap-rooms.ts:29:12)
+    at async sitemap (app/sitemap.ts:60:19)
+    at async GET (app/sitemap--route-entry.js:14:18)
+  58 |
+  59 | export async function getMongoDb(): Promise<Db> {
+> 60 |   const client = await clientPromise;
+     |                  ^
+  61 |   return client.db(dbName);
+  62 | }
+  63 | {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Unknown',
+    servers: Map(1) { '127.0.0.1:1' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: connect ECONNREFUSED 127.0.0.1:1
+      at <unknown> (MongoNetworkError: connect ECONNREFUSED 127.0.0.1:1) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:1
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:1) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 1
+    }
+  }
+}
+ GET /sitemap.xml 500 in 8.2s (next.js: 130ms, application-code: 8.1s)
+[?25h
+{
+  "ok": true,
+  "results": [
+    {
+      "case": "normal",
+      "status": 200,
+      "roomUrl": true
+    },
+    {
+      "case": "empty",
+      "status": 200,
+      "roomUrl": false
+    },
+    {
+      "case": "unavailable",
+      "status": 500,
+      "observed": true
+    }
+  ]
+}

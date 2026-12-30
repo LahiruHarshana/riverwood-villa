@@ -1,0 +1,74 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:phase15b
+> node scripts/run-phase15b-e2e.mjs
+
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:64404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  1 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  -  2 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  3 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:64426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  4 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  -  5 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  6 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:64446) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  7 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  -  8 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  ✓  9 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay (488ms)
+
+  8 skipped
+  1 passed (5.4s)
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:64579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable (2.2s)
+  -  2 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  3 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:64598) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable (702ms)
+  -  5 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  6 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:64631) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable (999ms)
+  -  8 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable
+  -  9 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+
+  6 skipped
+  3 passed (8.1s)
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:64753) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  1 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  ✓  2 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable (2.6s)
+  -  3 [desktop-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:64847) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  4 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  ✓  5 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable (838ms)
+  -  6 [tablet-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+(node:64894) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  7 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:46:7 › Phase 15B responsive closure › keeps reservation payment, balance, status and search usable
+  ✓  8 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:74:7 › Phase 15B responsive closure › keeps mapping status and timeline guest names usable (1.2s)
+  -  9 [mobile-chrome] › tests/e2e/phase-15b-qa.spec.ts:100:7 › Phase 15B responsive closure › covers the public rooms hero with the mobile menu overlay
+
+  6 skipped
+  3 passed (9.7s)

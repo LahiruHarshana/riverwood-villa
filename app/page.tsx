@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, X } from "lucide-react";
 import { BookingSearch } from "@/components/booking/BookingSearch";
@@ -301,14 +302,6 @@ const fullGalleryItems: Array<{
     alt: "Long white corridor with wooden guest room doors",
     caption: "Clean corridors connect the private guest rooms.",
     shape: "tall",
-  },
-  {
-    image: "/villa/villa-hero.webp",
-    title: "River bend aerial",
-    category: "River",
-    alt: "Aerial view of Riverwood Villa and the river bend",
-    caption: "An overhead view of the villa and surrounding green river bend.",
-    shape: "wide",
   },
   {
     image: "/villa/villa-paved-walkway.webp",
@@ -1615,15 +1608,15 @@ export default function Home() {
 
       <header className="site-nav">
         <div data-loader="nav-line" className="nav-line" aria-hidden="true" />
-        <a href="/" className="nav-logo" aria-label="Riverwood Villa Weligama home">
+        <Link href="/" className="nav-logo" aria-label="Riverwood Villa Weligama home">
           <span data-loader="nav-logo">Riverwood Villa</span>
-        </a>
+        </Link>
         <span className="nav-est">
           <span data-loader="nav-est">Weligama · Sri Lanka</span>
         </span>
-        <a className="nav-book-cta" href="/#book" aria-label="Book your Riverwood Villa Weligama stay">
+        <Link className="nav-book-cta" href="/#book" aria-label="Book your Riverwood Villa Weligama stay">
           Book now <ArrowUpRight size={14} strokeWidth={1.9} />
-        </a>
+        </Link>
         <button
           className="nav-menu"
           type="button"
@@ -2148,7 +2141,7 @@ export default function Home() {
               return (
               <figure
                 className={`full-gallery-card ${item.shape ? `is-${item.shape}` : ""} ${isFilteredOut ? "is-filtered-out" : ""}`}
-                key={`${item.image}-${item.category}`}
+                key={`${item.image}-${item.title}`}
                 data-cursor="view"
                 aria-hidden={isFilteredOut}
               >
@@ -2229,9 +2222,9 @@ export default function Home() {
 
       <footer className="footer-v3" data-theme="light" data-bg="#89A894">
         <div className="footer-v3-top">
-          <a href="/" className="footer-v3-brand" aria-label="Riverwood Villa Weligama home">
+          <Link href="/" className="footer-v3-brand" aria-label="Riverwood Villa Weligama home">
             Riverwood
-          </a>
+          </Link>
           <div className="footer-v3-intro">
             <span>08 / 08</span>
             <p>Private riverside living, hosted with warmth.</p>

@@ -13,7 +13,13 @@ export type Room = {
   images: string[];
   isAvailable: boolean;
   status?: string;
+  lifecycleStatus?: string;
+  wizardStep?: number;
+  configurationComplete?: boolean;
   sortOrder?: number;
+  totalPhysicalUnits?: number;
+  inServicePhysicalUnits?: number;
+  inventorySetupState?: "configured" | "mapping_required" | "not_configured";
   createdAt: Date;
 };
 

@@ -15,8 +15,7 @@ build/
 # testing
 playwright-report/
 test-results/
-tests/
-playwright.config.ts
+playwright/.auth/
 .env.test
 
 # debug
@@ -32,3 +31,20 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# isolated publication test runtime
+.tmp-isolated-e2e.json
+.tmp-isolated-fail-publish
+.tmp-isolated-rates.json
+.tmp-isolated-calendar.json
+.tmp-isolated-reservations.json
+.tmp-isolated-manual-booking.json
+.tmp-isolated-reservation-calendar.json
+.tmp-isolated-booking-settings.json
+.tmp-isolated-public-booking.json
+.tmp-isolated-payments.json
+.tmp-isolated-phase15.json
+.tmp-phase16a-*
+.tmp-phase16b-*
+.tmp-phase15-mapping.json
+backup-phase16-*/

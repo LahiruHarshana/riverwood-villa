@@ -1,0 +1,244 @@
+{
+  "productionConnected": false,
+  "indexSetup": {
+    "exit": 0,
+    "timedOut": false,
+    "stdout": "Applying V2 inventory indexes on riverwood_test_inventory_p16b_happy_1798301525883...\n{\n  \"ok\": true,\n  \"missing\": []\n}\n"
+  },
+  "happyPath": {
+    "dryRunExit": 0,
+    "applyExit": 0,
+    "retryExit": 0,
+    "retryInserted": 0,
+    "counts": {
+      "blocks": 3,
+      "nights": 3
+    }
+  },
+  "stopCases": {
+    "missing": {
+      "exit": 2,
+      "report": {
+        "dryRun": false,
+        "database": "riverwood_test_inventory_p16b_missing_1798301525883",
+        "matched": 0,
+        "missingRoomType": [
+          {
+            "roomTypeId": "6b2fe756544c910cd25ca850",
+            "dateKey": "2027-10-03",
+            "bookingId": "6b2fe756544c910cd25ca854"
+          }
+        ],
+        "missingUnit": [],
+        "ambiguous": [],
+        "orphans": [],
+        "missingBookings": [],
+        "duplicateUnitNights": [],
+        "conflicts": [],
+        "countMismatches": [],
+        "wouldInsert": 0,
+        "unchanged": 0,
+        "activeLegacyBlocks": 3,
+        "activeInventoryNights": 0,
+        "inserted": 0,
+        "before": {
+          "roomBlocks": 3,
+          "inventoryNights": 0
+        },
+        "after": {
+          "roomBlocks": 3,
+          "inventoryNights": 0
+        }
+      },
+      "beforeNights": 0,
+      "afterNights": 0,
+      "beforeBlocks": 3,
+      "afterBlocks": 3
+    },
+    "ambiguous": {
+      "exit": 2,
+      "report": {
+        "dryRun": false,
+        "database": "riverwood_test_inventory_p16b_ambiguous_1798301525883",
+        "matched": 0,
+        "missingRoomType": [],
+        "missingUnit": [],
+        "ambiguous": [
+          {
+            "roomTypeId": "6b2fe756544c910cd25ca84f",
+            "unitIds": [
+              "6b2fe756544c910cd25ca851",
+              "6b2fe756544c910cd25ca852"
+            ],
+            "dateKey": "2027-10-01",
+            "bookingId": "6b2fe756544c910cd25ca853"
+          },
+          {
+            "roomTypeId": "6b2fe756544c910cd25ca84f",
+            "unitIds": [
+              "6b2fe756544c910cd25ca851",
+              "6b2fe756544c910cd25ca852"
+            ],
+            "dateKey": "2027-10-02",
+            "bookingId": "6b2fe756544c910cd25ca853"
+          }
+        ],
+        "orphans": [],
+        "missingBookings": [],
+        "duplicateUnitNights": [],
+        "conflicts": [],
+        "countMismatches": [],
+        "wouldInsert": 0,
+        "unchanged": 0,
+        "activeLegacyBlocks": 3,
+        "activeInventoryNights": 0,
+        "inserted": 0,
+        "before": {
+          "roomBlocks": 3,
+          "inventoryNights": 0
+        },
+        "after": {
+          "roomBlocks": 3,
+          "inventoryNights": 0
+        }
+      },
+      "beforeNights": 0,
+      "afterNights": 0,
+      "beforeBlocks": 3,
+      "afterBlocks": 3
+    },
+    "orphan": {
+      "exit": 2,
+      "report": {
+        "dryRun": false,
+        "database": "riverwood_test_inventory_p16b_orphan_1798301525883",
+        "matched": 0,
+        "missingRoomType": [
+          {
+            "roomTypeId": "6b2fe757544c910cd25ca861",
+            "dateKey": "2027-10-10",
+            "bookingId": "6b2fe756544c910cd25ca853"
+          }
+        ],
+        "missingUnit": [],
+        "ambiguous": [],
+        "orphans": [
+          {
+            "roomTypeId": "6b2fe757544c910cd25ca861",
+            "bookingId": "6b2fe756544c910cd25ca853",
+            "dateKey": "2027-10-10",
+            "reason": "missing_room_type"
+          }
+        ],
+        "missingBookings": [],
+        "duplicateUnitNights": [],
+        "conflicts": [],
+        "countMismatches": [],
+        "wouldInsert": 0,
+        "unchanged": 0,
+        "activeLegacyBlocks": 4,
+        "activeInventoryNights": 0,
+        "inserted": 0,
+        "before": {
+          "roomBlocks": 4,
+          "inventoryNights": 0
+        },
+        "after": {
+          "roomBlocks": 4,
+          "inventoryNights": 0
+        }
+      },
+      "beforeNights": 0,
+      "afterNights": 0,
+      "beforeBlocks": 4,
+      "afterBlocks": 4
+    },
+    "missingBooking": {
+      "exit": 2,
+      "report": {
+        "dryRun": false,
+        "database": "riverwood_test_inventory_p16b_missing_booking_1798301525883",
+        "matched": 0,
+        "missingRoomType": [],
+        "missingUnit": [],
+        "ambiguous": [],
+        "orphans": [],
+        "missingBookings": [
+          {
+            "roomTypeId": "6b2fe756544c910cd25ca84f",
+            "bookingId": "6b2fe757544c910cd25ca866",
+            "dateKey": "2027-10-11",
+            "reason": "missing_booking"
+          }
+        ],
+        "duplicateUnitNights": [],
+        "conflicts": [],
+        "countMismatches": [],
+        "wouldInsert": 0,
+        "unchanged": 0,
+        "activeLegacyBlocks": 4,
+        "activeInventoryNights": 0,
+        "inserted": 0,
+        "before": {
+          "roomBlocks": 4,
+          "inventoryNights": 0
+        },
+        "after": {
+          "roomBlocks": 4,
+          "inventoryNights": 0
+        }
+      },
+      "beforeNights": 0,
+      "afterNights": 0,
+      "beforeBlocks": 4,
+      "afterBlocks": 4
+    },
+    "conflict": {
+      "exit": 2,
+      "report": {
+        "dryRun": false,
+        "database": "riverwood_test_inventory_p16b_conflict_1798301525883",
+        "matched": 0,
+        "missingRoomType": [],
+        "missingUnit": [],
+        "ambiguous": [],
+        "orphans": [],
+        "missingBookings": [],
+        "duplicateUnitNights": [
+          {
+            "key": "6b2fe756544c910cd25ca851:2027-10-01",
+            "reason": "multiple_legacy_blocks_map_to_same_unit_night",
+            "reservationIds": [
+              "6b2fe756544c910cd25ca853",
+              "6b2fe757544c910cd25ca86b"
+            ]
+          }
+        ],
+        "conflicts": [],
+        "countMismatches": [],
+        "wouldInsert": 0,
+        "unchanged": 0,
+        "activeLegacyBlocks": 4,
+        "activeInventoryNights": 0,
+        "inserted": 0,
+        "before": {
+          "roomBlocks": 4,
+          "inventoryNights": 0
+        },
+        "after": {
+          "roomBlocks": 4,
+          "inventoryNights": 0
+        }
+      },
+      "beforeNights": 0,
+      "afterNights": 0,
+      "beforeBlocks": 4,
+      "afterBlocks": 4
+    }
+  },
+  "interrupted": {
+    "exit": 3,
+    "nights": 0,
+    "blocks": 3
+  }
+}

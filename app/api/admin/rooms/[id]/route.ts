@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
-import { cookies } from "next/headers";
 import { z } from "zod";
+import { isNextResponse, requireAdminOrResponse } from "@/lib/auth/admin-session";
 import { ensureMongoIndexes, getMongoDb } from "@/lib/mongodb";
 
 export const runtime = "nodejs";
@@ -31,11 +31,6 @@ type RoomDocument = z.infer<typeof roomSchema> & {
   updatedAt?: Date;
 };
 
-async function requireAdminSession() {
-  const cookieStore = await cookies();
-  return Boolean(cookieStore.get("__session")?.value);
-}
-
 function serializeRoom(room: RoomDocument) {
   return {
     id: room._id.toString(),
@@ -63,9 +58,8 @@ async function getRoomId(context: RouteContext) {
 }
 
 export async function GET(_request: NextRequest, context: RouteContext) {
-  if (!(await requireAdminSession())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const admin = await requireAdminOrResponse();
+  if (isNextResponse(admin)) return admin;
 
   const roomId = await getRoomId(context);
 
@@ -92,9 +86,8 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 }
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
-  if (!(await requireAdminSession())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const admin = await requireAdminOrResponse();
+  if (isNextResponse(admin)) return admin;
 
   const roomId = await getRoomId(context);
 
@@ -110,7 +103,12 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     const collectionName = process.env.MONGODB_ROOMS_COLLECTION || "rooms";
     const update = {
       ...data,
-      ...(typeof data.isAvailable === "boolean" ? { status: data.isAvailable ? "active" : "inactive" } : {}),
+      ...(typeof data.isAvailable === "boolean"
+        ? {
+            status: data.isAvailable ? "active" : "inactive",
+            lifecycleStatus: data.isAvailable ? "published" : "unpublished",
+          }
+        : {}),
       updatedAt: new Date(),
     };
 
@@ -136,9 +134,8 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 }
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
-  if (!(await requireAdminSession())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const admin = await requireAdminOrResponse();
+  if (isNextResponse(admin)) return admin;
 
   const roomId = await getRoomId(context);
 

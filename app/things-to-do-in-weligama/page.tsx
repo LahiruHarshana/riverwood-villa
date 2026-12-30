@@ -68,7 +68,7 @@ export default function ThingsToDoInWeligamaPage() {
           <div><span className="mp-section-number">02 / One balanced day</span><h2>Bay to river,<br /><em>without rushing</em></h2></div>
           <ol>
             <li><time>Early morning</time><strong>Weligama Bay</strong><p>Walk the shore or take a guided surf lesson before the day warms up.</p></li>
-            <li><time>Late morning</time><strong>Taprobane & Kushtarajagala</strong><p>See Weligama's iconic island view and its remarkable rock-carved figure.</p></li>
+            <li><time>Late morning</time><strong>Taprobane & Kushtarajagala</strong><p>See Weligama&apos;s iconic island view and its remarkable rock-carved figure.</p></li>
             <li><time>Afternoon</time><strong>Slow coastal lunch</strong><p>Choose a local stop, then leave breathing room rather than adding another long drive.</p></li>
             <li><time>Golden hour</time><strong>Riverwood Villa</strong><p>Return for balcony light, river air and an easy evening at the villa.</p></li>
           </ol>

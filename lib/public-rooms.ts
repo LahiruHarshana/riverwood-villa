@@ -2,6 +2,7 @@ import "server-only";
 
 import { ObjectId } from "mongodb";
 import { ensureMongoIndexes, getMongoDb } from "@/lib/mongodb";
+import { isRoomPubliclyVisible } from "@/lib/domain/rooms/publication";
 
 type RoomDocument = {
   _id: ObjectId;
@@ -19,6 +20,7 @@ type RoomDocument = {
   isAvailable?: boolean;
   sortOrder?: number;
   status?: string;
+  lifecycleStatus?: string;
   createdAt?: Date;
 };
 
@@ -76,8 +78,25 @@ export async function getPublicRooms(): Promise<PublicRoom[]> {
     .toArray();
 
   return rooms
+    .filter((room) => isRoomPubliclyVisible(room))
     .map(serializePublicRoom)
     .filter((room) => room.status === "active" || !room.status);
+}
+
+export async function getPublicRoomsForSitemap(): Promise<Array<{ slug: string }>> {
+  const db = await getMongoDb();
+  const collectionName = process.env.MONGODB_ROOMS_COLLECTION || "rooms";
+  const rooms = (await db
+    .collection<RoomDocument>(collectionName)
+    .find({ isAvailable: true })
+    .project({ slug: 1, status: 1, isAvailable: 1, lifecycleStatus: 1 })
+    .toArray()) as RoomDocument[];
+
+  return rooms
+    .filter((room) => isRoomPubliclyVisible(room))
+    .map(serializePublicRoom)
+    .filter((room) => room.status === "active" || !room.status)
+    .map((room) => ({ slug: room.slug }));
 }
 
 export async function getPublicRoomBySlug(slug: string): Promise<PublicRoom | null> {
@@ -85,6 +104,7 @@ export async function getPublicRoomBySlug(slug: string): Promise<PublicRoom | nu
   const room = await collection.findOne({ slug, isAvailable: true });
 
   if (!room) return null;
+  if (!isRoomPubliclyVisible(room)) return null;
 
   const publicRoom = serializePublicRoom(room);
   if (publicRoom.status !== "active" && publicRoom.status) return null;

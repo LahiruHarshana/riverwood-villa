@@ -13,12 +13,21 @@ import {
 } from "@tanstack/react-table";
 import { Booking } from "@/lib/firestore/bookings";
 import { BookingStatusBadge } from "./BookingStatusBadge";
+import {
+  formatBookingNightCount,
+  formatMoney,
+  formatPropertyDate,
+  reservationReference,
+  reservationReferenceLabel,
+} from "@/lib/admin/format";
 import { CalendarDays, ChevronLeft, ChevronRight, ChevronsUpDown, Trash2, Users } from "lucide-react";
 import Swal from "sweetalert2";
 
 interface BookingTableProps {
   data: Booking[];
   onDelete?: (id: string) => void;
+  detailBasePath?: string;
+  hidePagination?: boolean;
 }
 
 const columnHelper = createColumnHelper<Booking>();
@@ -26,9 +35,10 @@ const columnHelper = createColumnHelper<Booking>();
 const formatDate = (value: string | Date) =>
   new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
-export function BookingTable({ data, onDelete }: BookingTableProps) {
+export function BookingTable({ data, onDelete, detailBasePath = "/admin/bookings", hidePagination = false }: BookingTableProps) {
   const router = useRouter();
   const [sorting, setSorting] = useState<SortingState>([]);
+  const detailPath = (id: string) => `${detailBasePath}/${id}`;
 
   const requestDelete = async (booking: Booking) => {
     const result = await Swal.fire({
@@ -46,6 +56,18 @@ export function BookingTable({ data, onDelete }: BookingTableProps) {
   };
 
   const columns = [
+    columnHelper.accessor("id", {
+      header: "Reference",
+      cell: (info) => {
+        const booking = info.row.original;
+        const full = reservationReference(booking);
+        return (
+          <span className="font-mono text-xs max-w-[9rem] truncate inline-block" style={{ color: "var(--ops-muted)" }} title={full}>
+            {reservationReferenceLabel(booking)}
+          </span>
+        );
+      },
+    }),
     columnHelper.accessor("guestName", {
       header: "Guest",
       cell: (info) => (
@@ -69,13 +91,32 @@ export function BookingTable({ data, onDelete }: BookingTableProps) {
       header: "Check-out",
       cell: (info) => <span style={{ color: "var(--ra-ink-muted)" }}>{formatDate(info.getValue())}</span>,
     }),
+    columnHelper.display({
+      id: "nights",
+      header: "Nights",
+      cell: ({ row }) => formatBookingNightCount(row.original),
+    }),
     columnHelper.accessor("guests", {
       header: "Guests",
       cell: (info) => <span style={{ color: "var(--ra-ink-muted)" }}>{info.getValue()}</span>,
     }),
+    columnHelper.accessor("total", {
+      header: "Total",
+      cell: (info) => (
+        <span className="whitespace-nowrap" style={{ color: "var(--ops-text)" }}>
+          {formatMoney(info.getValue(), info.row.original.currency || "USD")}
+        </span>
+      ),
+    }),
     columnHelper.accessor("status", {
       header: "Status",
       cell: (info) => <BookingStatusBadge status={info.getValue()} dot />,
+    }),
+    columnHelper.accessor("createdAt", {
+      header: "Created",
+      cell: (info) => (
+        <span style={{ color: "var(--ops-muted)" }}>{formatPropertyDate(info.getValue())}</span>
+      ),
     }),
     columnHelper.display({
       id: "actions",
@@ -99,6 +140,8 @@ export function BookingTable({ data, onDelete }: BookingTableProps) {
     }),
   ];
 
+  // TanStack Table returns unstable function references by design.
+  // eslint-disable-next-line react-hooks/incompatible-library -- required data table API
   const table = useReactTable({
     data,
     columns,
@@ -153,7 +196,7 @@ export function BookingTable({ data, onDelete }: BookingTableProps) {
               {rows.map((row) => (
                 <tr
                   key={row.id}
-                  onClick={() => router.push(`/admin/bookings/${row.original.id}`)}
+                  onClick={() => router.push(detailPath(row.original.id))}
                   className="transition-all duration-150"
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -178,11 +221,11 @@ export function BookingTable({ data, onDelete }: BookingTableProps) {
                 key={booking.id}
                 role="button"
                 tabIndex={0}
-                onClick={() => router.push(`/admin/bookings/${booking.id}`)}
+                onClick={() => router.push(detailPath(booking.id))}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    router.push(`/admin/bookings/${booking.id}`);
+                    router.push(detailPath(booking.id));
                   }
                 }}
                 className="admin-booking-mobile-card text-left"
@@ -205,15 +248,27 @@ export function BookingTable({ data, onDelete }: BookingTableProps) {
                 </div>
 
                 <div className="admin-booking-mobile-meta">
-                  <span>
+                  <span className="admin-booking-ref" title={reservationReference(booking)}>
+                    Ref: {reservationReferenceLabel(booking)}
+                  </span>
+                  <span className="min-w-0">
                     <CalendarDays className="h-3.5 w-3.5" />
-                    {formatDate(booking.checkIn)} - {formatDate(booking.checkOut)}
+                    <span className="truncate">
+                      {formatDate(booking.checkIn)} – {formatDate(booking.checkOut)}
+                    </span>
                   </span>
                   <span>
                     <Users className="h-3.5 w-3.5" />
                     {booking.guests} guest{booking.guests === 1 ? "" : "s"}
                   </span>
+                  <span className="font-semibold" style={{ color: "var(--ops-text)" }}>
+                    {formatMoney(booking.total, booking.currency || "USD")}
+                  </span>
                 </div>
+
+                <p className="mt-2 text-xs font-bold" style={{ color: "var(--ops-primary)" }}>
+                  View details →
+                </p>
 
                 {booking.status === "cancelled" && (
                   <button
@@ -233,30 +288,31 @@ export function BookingTable({ data, onDelete }: BookingTableProps) {
         </div>
       )}
 
-      {/* Pagination */}
-      <div className="admin-table-pagination flex items-center justify-between px-1 py-3" style={{ borderTop: "1px solid var(--ra-line)" }}>
-        <div className="text-sm" style={{ color: "var(--ra-ink-muted)" }}>
-          Page <span className="font-semibold" style={{ color: "var(--ra-ink)" }}>{table.getState().pagination.pageIndex + 1}</span> of <span className="font-semibold" style={{ color: "var(--ra-ink)" }}>{pageCount}</span>
+      {hidePagination ? null : (
+        <div className="admin-table-pagination flex items-center justify-between px-1 py-3" style={{ borderTop: "1px solid var(--ra-line)" }}>
+          <div className="text-sm" style={{ color: "var(--ra-ink-muted)" }}>
+            Page <span className="font-semibold" style={{ color: "var(--ra-ink)" }}>{table.getState().pagination.pageIndex + 1}</span> of <span className="font-semibold" style={{ color: "var(--ra-ink)" }}>{pageCount}</span>
+          </div>
+          <div className="flex gap-1.5">
+            <button
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+              className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed"
+              style={{ borderColor: "var(--ra-line)", background: "var(--ra-paper-raised)", color: "var(--ra-ink-muted)" }}
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
+              className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed"
+              style={{ borderColor: "var(--ra-line)", background: "var(--ra-paper-raised)", color: "var(--ra-ink-muted)" }}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
-        <div className="flex gap-1.5">
-          <button
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-            className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed"
-            style={{ borderColor: "var(--ra-line)", background: "var(--ra-paper-raised)", color: "var(--ra-ink-muted)" }}
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-            className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed"
-            style={{ borderColor: "var(--ra-line)", background: "var(--ra-paper-raised)", color: "var(--ra-ink-muted)" }}
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -1,415 +1,351 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { StatsCard } from "@/components/admin/StatsCard";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { BookingStatusBadge } from "@/components/admin/BookingStatusBadge";
-import { getRooms } from "@/lib/firestore/rooms";
-import { getBookings, Booking } from "@/lib/firestore/bookings";
-import { getDailyViews } from "@/lib/firestore/analytics";
-import { Spinner } from "@/components/ui/Spinner";
+import { AdminMetricCard } from "@/components/admin/ui/AdminMetricCard";
+import { AdminCard } from "@/components/admin/ui/AdminCard";
+import { AdminErrorState } from "@/components/admin/ui/AdminErrorState";
+import { AdminLoadingSkeleton } from "@/components/admin/ui/AdminLoadingSkeleton";
+import { AdminEmptyState } from "@/components/admin/ui/AdminEmptyState";
+import { AdminStatusBadge } from "@/components/admin/ui/AdminStatusBadge";
+import type { DashboardSummary } from "@/lib/services/dashboard-summary";
+import { formatMoney, formatPropertyDate, reservationReference, reservationReferenceLabel } from "@/lib/admin/format";
 import {
-  ArrowRight,
-  ArrowUpRight,
   BedDouble,
   CalendarCheck,
-  CheckCircle2,
   Clock,
-  DollarSign,
-  Hotel,
-  MessageCircle,
-  Moon,
-  Sparkles,
-  Users,
   Eye,
+  PlaneLanding,
+  PlaneTakeoff,
+  Plus,
+  Users,
 } from "lucide-react";
 
-const statusDotClass = (status: string) => {
-  if (status === "confirmed") return "is-confirmed";
-  if (status === "pending") return "is-pending";
-  if (status === "cancelled") return "is-cancelled";
-  return "";
-};
-
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value);
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
-
-const formatDateParts = (date: Date) => ({
-  month: new Intl.DateTimeFormat(undefined, { month: "short" }).format(date),
-  day: new Intl.DateTimeFormat(undefined, { day: "numeric" }).format(date),
-});
-
-const getStayNights = (booking: Booking) => {
-  const diff = new Date(booking.checkOut).getTime() - new Date(booking.checkIn).getTime();
-  return Math.max(1, Math.round(diff / (1000 * 60 * 60 * 24)));
-};
+type OpsTab = "arrivals" | "departures" | "pending";
 
 export default function DashboardPage() {
-  const [stats, setStats] = useState({
-    totalRooms: 0,
-    availableRooms: 0,
-    totalBookings: 0,
-    pendingBookings: 0,
-    confirmedBookings: 0,
-    confirmedThisMonth: 0,
-    cancelledBookings: 0,
-    revenueThisMonth: 0,
-    avgStayNights: 0,
-    viewsToday: 0,
-  });
-  const [recentBookings, setRecentBookings] = useState<Booking[]>([]);
-  const [upcomingCheckins, setUpcomingCheckins] = useState<Booking[]>([]);
-  const [priorityBookings, setPriorityBookings] = useState<Booking[]>([]);
+  const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
-  const statsRef = useRef<HTMLDivElement>(null);
-  const panelsRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [tab, setTab] = useState<OpsTab>("arrivals");
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const todayStr = new Date().toISOString().split("T")[0];
-        const [rooms, bookings, viewsToday] = await Promise.all([
-          getRooms(), 
-          getBookings(),
-          getDailyViews(todayStr)
-        ]);
-
-        const now = new Date();
-        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
-        const pendingBookings = bookings.filter((b) => b.status === "pending");
-        const confirmedThisMonth = bookings.filter(
-          (b) => b.status === "confirmed" && new Date(b.createdAt) >= startOfMonth
-        );
-        const cancelledBookings = bookings.filter((b) => b.status === "cancelled");
-        const confirmedBookings = bookings.filter((b) => b.status === "confirmed");
-
-        const revenueThisMonth = bookings
-          .filter((b) => b.status === "confirmed" && new Date(b.createdAt) >= startOfMonth)
-          .reduce((sum, b) => sum + (b.total || 0), 0);
-
-        const avgStayNights = confirmedBookings.length
-          ? Math.round(
-              confirmedBookings.reduce((sum, booking) => sum + getStayNights(booking), 0) /
-                confirmedBookings.length
-            )
-          : 0;
-
-        const next7Days = new Date();
-        next7Days.setDate(next7Days.getDate() + 7);
-
-        const upcoming = bookings
-          .filter((b) => new Date(b.checkIn) >= now && new Date(b.checkIn) <= next7Days)
-          .sort((a, b) => new Date(a.checkIn).getTime() - new Date(b.checkIn).getTime());
-
-        setStats({
-          totalRooms: rooms.length,
-          availableRooms: rooms.filter((room) => room.isAvailable).length,
-          totalBookings: bookings.length,
-          pendingBookings: pendingBookings.length,
-          confirmedBookings: confirmedBookings.length,
-          confirmedThisMonth: confirmedThisMonth.length,
-          cancelledBookings: cancelledBookings.length,
-          revenueThisMonth,
-          avgStayNights,
-          viewsToday,
-        });
-
-        setRecentBookings(bookings.slice(0, 5));
-        setUpcomingCheckins(upcoming);
-        setPriorityBookings(
-          pendingBookings
-            .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
-            .slice(0, 4)
-        );
-      } catch (error) {
-        console.error("Failed to fetch dashboard data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
+  const load = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await fetch("/api/admin/dashboard/summary", { cache: "no-store" });
+      if (!response.ok) throw new Error("Failed to load dashboard summary");
+      const data = (await response.json()) as DashboardSummary;
+      setSummary(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load dashboard");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
-    if (loading) return;
+    let active = true;
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    (async () => {
+      try {
+        if (!active) return;
+        setLoading(true);
+        setError(null);
+        const response = await fetch("/api/admin/dashboard/summary", { cache: "no-store" });
+        if (!response.ok) throw new Error("Failed to load dashboard summary");
+        const data = (await response.json()) as DashboardSummary;
+        if (!active) return;
+        setSummary(data);
+      } catch (err) {
+        if (!active) return;
+        setError(err instanceof Error ? err.message : "Failed to load dashboard");
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
 
-    if (heroRef.current) {
-      tl.fromTo(
-        heroRef.current.children,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }
-      );
-    }
-
-    if (statsRef.current) {
-      tl.fromTo(
-        statsRef.current.children,
-        { opacity: 0, y: 24, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.08 },
-        "-=0.2"
-      );
-    }
-
-    if (panelsRef.current) {
-      tl.fromTo(
-        panelsRef.current.children,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.4, stagger: 0.1 },
-        "-=0.15"
-      );
-    }
-  }, [loading]);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   if (loading) {
     return (
-      <div className="admin-loading">
-        <Spinner size="lg" />
+      <div className="space-y-6">
+        <AdminPageHeader
+          kicker="Operations"
+          title="Dashboard"
+          subtitle="An overview of today's property activity."
+        />
+        <AdminLoadingSkeleton variant="metrics" />
+        <AdminLoadingSkeleton variant="table" rows={5} />
       </div>
     );
   }
 
-  const confirmationRate = stats.totalBookings
-    ? Math.round((stats.confirmedBookings / stats.totalBookings) * 100)
-    : 0;
-  const pendingRate = stats.totalBookings
-    ? Math.round((stats.pendingBookings / stats.totalBookings) * 100)
-    : 0;
-  const cancelledRate = stats.totalBookings
-    ? Math.round((stats.cancelledBookings / stats.totalBookings) * 100)
-    : 0;
-  const confirmedVisualRate = stats.confirmedBookings ? Math.max(confirmationRate, 5) : 0;
-  const pendingVisualRate = stats.pendingBookings ? Math.max(pendingRate, 5) : 0;
-  const cancelledVisualRate = stats.cancelledBookings ? Math.max(cancelledRate, 5) : 0;
+  if (error || !summary) {
+    return <AdminErrorState title="Dashboard unavailable" message={error || "Unknown error"} onRetry={load} />;
+  }
+
+  const { metrics, operations, recentReservations, actionRequired, analytics, propertyDate } = summary;
+  const tabRows =
+  tab === "arrivals" ? operations.arrivals :
+    tab === "departures" ? operations.departures :
+    operations.pending;
 
   return (
-    <div className="admin-dashboard space-y-8 admin-fade-in">
+    <div className="space-y-6">
       <AdminPageHeader
-        kicker="Dashboard"
-        title="Villa operations"
-        subtitle="A clear snapshot of rooms, guest requests, and arrivals that need attention this week."
+        kicker="Operations"
+        title="Dashboard"
+        subtitle="An overview of today's property activity."
         meta={
-          <div className="admin-date-badge">
-            <span className="dot relative" />
-            {new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}
-          </div>
+          <span className="admin-ops-property-date inline-flex">
+            Property date: {formatPropertyDate(propertyDate, { month: "long", day: "numeric", year: "numeric" })}
+          </span>
+        }
+        actions={
+          <DashboardQuickActions />
         }
       />
 
-      {/* Executive overview */}
-      <section ref={heroRef} className="admin-hero-grid">
-        <div className="admin-hero-card">
-          <div className="admin-hero-glow" />
-          <div className="relative z-10 flex h-full flex-col justify-between gap-8">
-            <div>
-              <span className="admin-hero-eyebrow"><Sparkles className="h-3.5 w-3.5" /> Live command center</span>
-              <h2 className="admin-hero-title">Clear priorities for a smooth guest experience.</h2>
-              <p className="admin-hero-copy">
-                Review pending enquiries, check this week&apos;s arrivals, and keep room inventory ready from one focused view.
-              </p>
-            </div>
+      <section className="admin-dashboard-metrics">
+        <AdminMetricCard label="Total reservations" value={metrics.totalReservations} hint="All statuses" icon={CalendarCheck} />
+        <AdminMetricCard label="Pending requests" value={metrics.pendingRequests} hint="Awaiting review" icon={Clock} />
+        <AdminMetricCard label="Confirmed reservations" value={metrics.confirmedReservations} hint="Confirmed stays" icon={Users} />
+        <AdminMetricCard label="Today's arrivals" value={metrics.todaysArrivals} hint="Confirmed check-ins today" icon={PlaneLanding} />
+        <AdminMetricCard label="Today's departures" value={metrics.todaysDepartures} hint="Confirmed check-outs today" icon={PlaneTakeoff} />
+        <AdminMetricCard label="Active room listings" value={metrics.activeRoomListings} hint="Published room types" icon={BedDouble} />
+      </section>
 
-            <div className="admin-hero-actions">
-              <Link href="/admin/bookings" className="admin-hero-button is-primary">
-                Review bookings <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/admin/rooms" className="admin-hero-button">
-                Manage rooms <Hotel className="h-4 w-4" />
-              </Link>
+      <section className="grid grid-cols-1 xl:grid-cols-[1.1fr_0.9fr] gap-5">
+        <AdminCard>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <SectionHeading title="Today's operations" description="Confirmed arrivals and departures plus pending requests." />
+            <div className="admin-ops-tabs">
+              <button type="button" className={`admin-ops-tab ${tab === "arrivals" ? "is-active" : ""}`} onClick={() => setTab("arrivals")}>
+                Arrivals
+              </button>
+              <button type="button" className={`admin-ops-tab ${tab === "departures" ? "is-active" : ""}`} onClick={() => setTab("departures")}>
+                Departures
+              </button>
+              <button type="button" className={`admin-ops-tab ${tab === "pending" ? "is-active" : ""}`} onClick={() => setTab("pending")}>
+                Pending requests
+              </button>
             </div>
           </div>
-        </div>
 
-        <div className="admin-hero-side">
-          <div className="admin-mini-metric">
-            <span className="admin-mini-icon is-sage"><CheckCircle2 className="h-4 w-4" /></span>
-            <div>
-              <p>{stats.availableRooms}/{stats.totalRooms}</p>
-              <span>rooms available</span>
-            </div>
+          {tabRows.length === 0 ? (
+            <AdminEmptyState icon={CalendarCheck} title="No records for this view" />
+          ) : (
+            <>
+              <div className="hidden md:block overflow-x-auto">
+                <table className="admin-ops-table">
+                  <thead>
+                    <tr>
+                      <th>Guest</th>
+                      <th>Reference</th>
+                      <th>Room</th>
+                      <th>Stay</th>
+                      <th>Status</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tabRows.map((row) => (
+                      <tr key={row.id}>
+                        <td>{row.guestName}</td>
+                        <td className="font-mono text-xs" title={reservationReference(row)}>
+                          {reservationReferenceLabel(row)}
+                        </td>
+                        <td>{row.roomName}</td>
+                        <td>
+                          {formatPropertyDate(row.checkIn)} – {formatPropertyDate(row.checkOut)}
+                        </td>
+                        <td>
+                          <AdminStatusBadge status={row.status} dot />
+                        </td>
+                        <td className="text-right">
+                          <Link href={`/admin/bookings/${row.id}`} className="text-sm font-semibold" style={{ color: "var(--ops-primary)" }}>
+                            View
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="md:hidden space-y-3">
+                {tabRows.map((row) => (
+                  <DashboardReservationCard key={row.id} row={row} />
+                ))}
+              </div>
+            </>
+          )}
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/admin/bookings?view=arrivals_today" className="admin-btn admin-btn-secondary">
+              Arrivals list
+            </Link>
+            <Link href="/admin/bookings?view=departures_today" className="admin-btn admin-btn-secondary">
+              Departures list
+            </Link>
+            <Link href="/admin/bookings?status=pending" className="admin-btn admin-btn-secondary">
+              Pending requests
+            </Link>
           </div>
-          <div className="admin-mini-metric">
-            <span className="admin-mini-icon is-amber"><Clock className="h-4 w-4" /></span>
-            <div>
-              <p>{stats.pendingBookings}</p>
-              <span>requests waiting</span>
+        </AdminCard>
+
+        <div className="space-y-5">
+          <AdminCard>
+            <SectionHeading title="Action required" description="Live operational items from reservation data." />
+            <ul className="space-y-3 text-sm" style={{ color: "var(--ops-text)" }}>
+              <li className="flex items-center justify-between gap-3">
+                <span>Pending reservations to review</span>
+                <strong>{actionRequired.pendingReview}</strong>
+              </li>
+              <li className="flex items-center justify-between gap-3">
+                <span>Confirmed arrivals (next 7 days)</span>
+                <strong>{actionRequired.confirmedArrivalsNext7Days}</strong>
+              </li>
+            </ul>
+          </AdminCard>
+
+          <AdminCard>
+            <SectionHeading title="Website analytics" description="Public site traffic, separate from reservations." />
+            <div className="flex items-center gap-3">
+              <div className="admin-metric-card-icon">
+                <Eye className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-xs" style={{ color: "var(--ops-muted)" }}>
+                  Page views · {analytics.viewsDate}
+                </p>
+                <p className="text-2xl font-bold">{analytics.viewsToday}</p>
+              </div>
             </div>
-          </div>
-          <div className="admin-mini-metric">
-            <span className="admin-mini-icon is-blue"><Moon className="h-4 w-4" /></span>
-            <div>
-              <p>{stats.avgStayNights || "-"}</p>
-              <span>average nights</span>
-            </div>
-          </div>
+          </AdminCard>
         </div>
       </section>
 
-      {/* Stats Row */}
-      <div ref={statsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-        <StatsCard title="Views Today" value={stats.viewsToday} icon={Eye} color="blue" trend="Unique" caption="Website visitors" delay={0} />
-        <StatsCard title="Total Rooms" value={stats.totalRooms} icon={BedDouble} color="sage" trend={`${stats.availableRooms} live`} caption="Published inventory" delay={50} />
-        <StatsCard title="Total Bookings" value={stats.totalBookings} icon={CalendarCheck} color="blue" trend="All time" caption="Requests captured" delay={100} />
-        <StatsCard title="Pending Bookings" value={stats.pendingBookings} icon={Clock} color="amber" trend={`${pendingRate}%`} caption="Need confirmation" delay={150} />
-        <StatsCard title="Confirmed Month" value={stats.confirmedThisMonth} icon={Users} color="teal" trend="MTD" caption={`${confirmationRate}% confirmed pipeline`} delay={200} />
-        <StatsCard title="Est. Revenue" value={formatCurrency(stats.revenueThisMonth)} icon={DollarSign} color="slate" trend="MTD" caption="Confirmed bookings" delay={250} />
-      </div>
-
-      {/* Operations Section */}
-      <div ref={panelsRef} className="grid grid-cols-1 gap-5 xl:grid-cols-[1.15fr_0.85fr]">
-        {/* Recent Bookings Timeline */}
-        <div className="admin-panel p-6">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <div>
-              <p className="admin-section-kicker">Reservations</p>
-              <h2 className="admin-section-title">Recent booking activity</h2>
+      <AdminCard padding="none" className="overflow-hidden">
+        <div className="p-5 md:p-6 flex items-center justify-between gap-3 border-b" style={{ borderColor: "var(--ops-border)" }}>
+          <SectionHeading title="Recent reservations" description="Latest booking records by created date." />
+          <Link href="/admin/bookings" className="admin-btn admin-btn-secondary">
+            View all reservations
+          </Link>
+        </div>
+        {recentReservations.length === 0 ? (
+          <AdminEmptyState icon={CalendarCheck} title="No reservations yet" />
+        ) : (
+          <>
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="admin-ops-table admin-reservations-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th className="admin-ops-table-sticky-actions" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentReservations.map((row) => (
+                    <tr key={row.id}>
+                      <td className="font-mono text-xs" title={reservationReference(row)}>
+                        {reservationReferenceLabel(row)}
+                      </td>
+                      <td>{row.guestName}</td>
+                      <td>{row.roomName}</td>
+                      <td>{formatPropertyDate(row.checkIn, { month: "short", day: "numeric" })}</td>
+                      <td>{formatPropertyDate(row.checkOut, { month: "short", day: "numeric" })}</td>
+                      <td>{formatMoney(row.total, row.currency || "USD")}</td>
+                      <td>
+                        <AdminStatusBadge status={row.status} dot />
+                      </td>
+                      <td className="text-right admin-ops-table-sticky-actions">
+                        <Link href={`/admin/bookings/${row.id}`} className="text-sm font-semibold" style={{ color: "var(--ops-primary)" }}>
+                          Details
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <Link
-              href="/admin/bookings"
-              className="admin-icon-link"
-              aria-label="Open bookings"
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-          {recentBookings.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="admin-empty-icon mb-3">
-                <CalendarCheck className="h-5 w-5" />
-              </div>
-              <p className="text-sm font-medium" style={{ color: "var(--ra-ink-muted)" }}>No recent bookings</p>
-            </div>
-          ) : (
-            <div className="admin-timeline">
-              {recentBookings.map((booking) => (
-                <div key={booking.id} className="admin-timeline-item">
-                  <div className={`admin-timeline-dot ${statusDotClass(booking.status)}`} />
-                  <Link
-                    href={`/admin/bookings/${booking.id}`}
-                    className="admin-timeline-card block"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="font-medium text-sm truncate" style={{ color: "var(--ra-ink)" }}>
-                          {booking.guestName}
-                        </p>
-                        <p className="text-xs mt-0.5 truncate" style={{ color: "var(--ra-ink-muted)" }}>
-                          {booking.roomName} · {formatDate(new Date(booking.checkIn))}
-                        </p>
-                      </div>
-                      <BookingStatusBadge status={booking.status} />
-                    </div>
-                  </Link>
-                </div>
+            <div className="lg:hidden p-4 space-y-3">
+              {recentReservations.map((row) => (
+                <DashboardReservationCard key={row.id} row={row} showAmount />
               ))}
             </div>
-          )}
+          </>
+        )}
+      </AdminCard>
+    </div>
+  );
+}
+
+function DashboardQuickActions() {
+  return (
+    <div className="admin-dashboard-quick-actions">
+      <Link href="/admin/rooms/new" className="admin-primary-button">
+        <Plus className="h-4 w-4" /> Add room
+      </Link>
+      <Link href="/admin/bookings?status=pending" className="admin-secondary-button">
+        Review pending
+      </Link>
+    </div>
+  );
+}
+
+function DashboardReservationCard({
+  row,
+  showAmount,
+}: {
+  row: DashboardSummary["recentReservations"][number];
+  showAmount?: boolean;
+}) {
+  const ref = reservationReference(row);
+  return (
+    <article className="admin-booking-mobile-card">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="font-semibold">{row.guestName}</p>
+          <p className="text-xs font-mono mt-0.5" title={ref}>
+            {reservationReferenceLabel(row)}
+          </p>
         </div>
-
-        <div className="space-y-5">
-          {/* Upcoming Check-ins */}
-          <div className="admin-panel p-6">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <div>
-                <p className="admin-section-kicker">Next 7 days</p>
-                <h2 className="admin-section-title">Upcoming check-ins</h2>
-              </div>
-              <Link href="/admin/bookings" className="admin-icon-link" aria-label="Open upcoming bookings">
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-            {upcomingCheckins.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <div className="admin-empty-icon mb-3">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <p className="text-sm font-medium" style={{ color: "var(--ra-ink-muted)" }}>No upcoming check-ins</p>
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {upcomingCheckins.slice(0, 5).map((booking) => {
-                  const checkInDate = formatDateParts(new Date(booking.checkIn));
-
-                  return (
-                    <Link key={booking.id} href={`/admin/bookings/${booking.id}`} className="admin-arrival-card">
-                      <div className="admin-arrival-date">
-                        <span>{checkInDate.month}</span>
-                        <strong>{checkInDate.day}</strong>
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p>{booking.guestName}</p>
-                        <span className="admin-card-meta">{booking.roomName} · {booking.guests} guest{booking.guests === 1 ? "" : "s"}</span>
-                      </div>
-                      <BookingStatusBadge status={booking.status} />
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Priority queue */}
-          <div className="admin-panel p-6">
-            <div className="mb-5 flex items-center justify-between gap-4">
-              <div>
-                <p className="admin-section-kicker">Action queue</p>
-                <h2 className="admin-section-title">Needs attention</h2>
-              </div>
-              <span className="admin-count-pill">{priorityBookings.length}</span>
-            </div>
-            {priorityBookings.length === 0 ? (
-              <div className="admin-success-state">
-                <CheckCircle2 className="h-5 w-5" />
-                <span>No pending booking requests right now.</span>
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {priorityBookings.map((booking) => (
-                  <Link key={booking.id} href={`/admin/bookings/${booking.id}`} className="admin-priority-card">
-                    <span className="admin-priority-icon"><MessageCircle className="h-4 w-4" /></span>
-                    <div className="min-w-0 flex-1">
-                      <p>{booking.guestName}</p>
-                      <span className="admin-card-meta">{booking.roomName} · requested {formatDate(new Date(booking.createdAt))}</span>
-                    </div>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Health overview */}
-          <div className="admin-panel p-6">
-            <div className="mb-5">
-              <p className="admin-section-kicker">Booking mix</p>
-              <h2 className="admin-section-title">Pipeline health</h2>
-            </div>
-            <div className="admin-health-bars">
-              <div style={{ width: `${confirmedVisualRate}%` }} className="is-confirmed" />
-              <div style={{ width: `${pendingVisualRate}%` }} className="is-pending" />
-              <div style={{ width: `${cancelledVisualRate}%` }} className="is-cancelled" />
-            </div>
-            <div className="admin-health-legend">
-              <span><i className="is-confirmed" /> Confirmed {confirmationRate}%</span>
-              <span><i className="is-pending" /> Pending {pendingRate}%</span>
-              <span><i className="is-cancelled" /> Cancelled {cancelledRate}%</span>
-            </div>
-          </div>
-        </div>
+        <AdminStatusBadge status={row.status} dot />
       </div>
+      <div className="admin-booking-mobile-meta">
+        <span>{row.roomName}</span>
+        <span>
+          {formatPropertyDate(row.checkIn)} – {formatPropertyDate(row.checkOut)}
+        </span>
+        {showAmount ? <span>{formatMoney(row.total, row.currency || "USD")}</span> : null}
+      </div>
+      <Link href={`/admin/bookings/${row.id}`} className="admin-secondary-button w-full justify-center mt-2">
+        View reservation
+      </Link>
+    </article>
+  );
+}
+
+function SectionHeading({ title, description }: { title: string; description: string }) {
+  return (
+    <div>
+      <h2 className="text-base font-semibold" style={{ color: "var(--ops-text)" }}>
+        {title}
+      </h2>
+      <p className="text-sm mt-0.5" style={{ color: "var(--ops-muted)" }}>
+        {description}
+      </p>
     </div>
   );
 }

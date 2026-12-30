@@ -1,0 +1,270 @@
+{
+  "productionConnected": false,
+  "isolatedUriHost": "in-memory-replica-set",
+  "sourceDatabase": "riverwood_test_inventory_phase16a_source_1798300723830",
+  "restoredDatabase": "riverwood_test_inventory_phase16a_restored_1798300723830",
+  "backupRestore": {
+    "sourceCounts": {
+      "rooms": 2,
+      "bookings": 2,
+      "roomBlocks": 3,
+      "analytics": 1,
+      "roomUnits": 2,
+      "bookingSettings": 1
+    },
+    "restoredCounts": {
+      "rooms": 2,
+      "bookings": 2,
+      "roomBlocks": 3,
+      "analytics": 1,
+      "roomUnits": 2,
+      "bookingSettings": 1
+    },
+    "countMatch": true
+  },
+  "indexSetup": {
+    "exit": null,
+    "timedOut": true,
+    "stdout": "Applying V2 inventory indexes on riverwood_test_inventory_phase16a_restored_1798300723830...\n",
+    "stderr": "",
+    "independentVerification": {
+      "ok": true,
+      "missing": []
+    },
+    "note": "The setup script can create indexes and then hang on client.close() against a replica set. Operators must verify indexes independently and must not treat a hung process as success or as a failed create."
+  },
+  "happyPath": {
+    "dryRunExit": 0,
+    "dryRun": {
+      "dryRun": true,
+      "database": "riverwood_test_inventory_phase16a_restored_1798300723830",
+      "matched": 3,
+      "missingRoomType": [],
+      "missingUnit": [],
+      "ambiguous": [],
+      "orphans": [],
+      "wouldInsert": 3,
+      "conflicts": []
+    },
+    "extraBeforeApply": {
+      "activeLegacyBlocks": 3,
+      "activeInventoryNights": 0,
+      "missing": [],
+      "ambiguous": [],
+      "orphans": [],
+      "conflicts": [],
+      "stop": false
+    },
+    "applyExit": 0,
+    "apply": {
+      "dryRun": false,
+      "database": "riverwood_test_inventory_phase16a_restored_1798300723830",
+      "matched": 3,
+      "missingRoomType": [],
+      "missingUnit": [],
+      "ambiguous": [],
+      "orphans": [],
+      "wouldInsert": 3,
+      "conflicts": []
+    },
+    "afterApply": {
+      "legacyActiveBlocks": 3,
+      "v2ActiveNights": 3
+    },
+    "countsEqualAsEvidenceOnly": true
+  },
+  "stopCases": {
+    "missing": {
+      "dryRunExit": 2,
+      "dryRun": {
+        "dryRun": true,
+        "database": "riverwood_test_inventory_phase16a_missing_1798300723830",
+        "matched": 2,
+        "missingRoomType": [
+          {
+            "roomTypeId": "6b2fe434277ad9b13d30e11d",
+            "dateKey": "2027-08-04",
+            "bookingId": "6b2fe434277ad9b13d30e121"
+          }
+        ],
+        "missingUnit": [],
+        "ambiguous": [],
+        "orphans": [],
+        "wouldInsert": 2,
+        "conflicts": []
+      },
+      "extra": {
+        "activeLegacyBlocks": 3,
+        "activeInventoryNights": 0,
+        "missing": [
+          {
+            "roomTypeId": "6b2fe434277ad9b13d30e11d",
+            "dateKey": "2027-08-04",
+            "bookingId": "6b2fe434277ad9b13d30e121"
+          }
+        ],
+        "ambiguous": [],
+        "orphans": [],
+        "conflicts": [],
+        "stop": true
+      },
+      "stopped": true
+    },
+    "ambiguous": {
+      "dryRunExit": 2,
+      "dryRun": {
+        "dryRun": true,
+        "database": "riverwood_test_inventory_phase16a_ambiguous_1798300723830",
+        "matched": 1,
+        "missingRoomType": [],
+        "missingUnit": [],
+        "ambiguous": [
+          {
+            "roomTypeId": "6b2fe434277ad9b13d30e11c",
+            "unitIds": [
+              "6b2fe434277ad9b13d30e11e",
+              "6b2fe434277ad9b13d30e11f"
+            ]
+          },
+          {
+            "roomTypeId": "6b2fe434277ad9b13d30e11c",
+            "unitIds": [
+              "6b2fe434277ad9b13d30e11e",
+              "6b2fe434277ad9b13d30e11f"
+            ]
+          }
+        ],
+        "orphans": [],
+        "wouldInsert": 1,
+        "conflicts": []
+      },
+      "extra": {
+        "activeLegacyBlocks": 3,
+        "activeInventoryNights": 0,
+        "missing": [],
+        "ambiguous": [
+          {
+            "roomTypeId": "6b2fe434277ad9b13d30e11c",
+            "unitIds": [
+              "6b2fe434277ad9b13d30e11e",
+              "6b2fe434277ad9b13d30e11f"
+            ],
+            "dateKey": "2027-08-01"
+          },
+          {
+            "roomTypeId": "6b2fe434277ad9b13d30e11c",
+            "unitIds": [
+              "6b2fe434277ad9b13d30e11e",
+              "6b2fe434277ad9b13d30e11f"
+            ],
+            "dateKey": "2027-08-02"
+          }
+        ],
+        "orphans": [],
+        "conflicts": [],
+        "stop": true
+      },
+      "stopped": true
+    },
+    "orphan": {
+      "dryRunExit": 0,
+      "dryRun": {
+        "dryRun": true,
+        "database": "riverwood_test_inventory_phase16a_orphan_1798300723830",
+        "matched": 4,
+        "missingRoomType": [],
+        "missingUnit": [],
+        "ambiguous": [],
+        "orphans": [],
+        "wouldInsert": 4,
+        "conflicts": []
+      },
+      "extra": {
+        "activeLegacyBlocks": 4,
+        "activeInventoryNights": 0,
+        "missing": [],
+        "ambiguous": [],
+        "orphans": [
+          {
+            "roomTypeId": "6b2fe434277ad9b13d30e11c",
+            "bookingId": "6b2fe43d277ad9b13d30e126",
+            "dateKey": "2027-08-10",
+            "reason": "missing_booking"
+          }
+        ],
+        "conflicts": [],
+        "stop": true
+      },
+      "dryRunMissedOrphan": true,
+      "stopped": true
+    },
+    "conflict": {
+      "dryRunExit": 0,
+      "dryRun": {
+        "dryRun": true,
+        "database": "riverwood_test_inventory_phase16a_conflict_1798300723830",
+        "matched": 4,
+        "missingRoomType": [],
+        "missingUnit": [],
+        "ambiguous": [],
+        "orphans": [],
+        "wouldInsert": 4,
+        "conflicts": []
+      },
+      "extra": {
+        "activeLegacyBlocks": 4,
+        "activeInventoryNights": 0,
+        "missing": [],
+        "ambiguous": [],
+        "orphans": [],
+        "conflicts": [
+          {
+            "key": "6b2fe434277ad9b13d30e11e:2027-08-01",
+            "reason": "multiple_legacy_blocks_map_to_same_unit_night",
+            "rows": [
+              {
+                "bookingId": "6b2fe434277ad9b13d30e120",
+                "roomTypeId": "6b2fe434277ad9b13d30e11c",
+                "dateKey": "2027-08-01"
+              },
+              {
+                "bookingId": "6b2fe43d277ad9b13d30e128",
+                "roomTypeId": "6b2fe434277ad9b13d30e11c",
+                "dateKey": "2027-08-01"
+              }
+            ]
+          }
+        ],
+        "stop": true
+      },
+      "dryRunMissedConflict": true,
+      "apply": {
+        "legacyActiveBlocks": 4,
+        "v2ActiveNights": 3,
+        "applyExit": 0,
+        "applyReport": {
+          "dryRun": false,
+          "database": "riverwood_test_inventory_phase16a_conflict_1798300723830",
+          "matched": 4,
+          "missingRoomType": [],
+          "missingUnit": [],
+          "ambiguous": [],
+          "orphans": [],
+          "wouldInsert": 4,
+          "conflicts": []
+        }
+      },
+      "silentCollapse": true,
+      "stopped": true
+    }
+  },
+  "safetyChecks": {
+    "migrationRefusedRiverwoodVilla": true,
+    "migrationRefuseOutput": "Error: Refusing database \"riverwood-villa\". Use prefix riverwood_test_inventory_ or pass --allow-app-db for dry-run against a named staging DB.\n    at assertSafeDbName (file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/inventory-migration-dry-run.mjs:41:11)\n    at main (file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/inventory-migration-dry-run.mjs:62:3)\n    at file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/inventory-migration-dry-run.mjs:158:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+    "indexSetupRefusedRiverwoodVilla": true,
+    "indexRefuseOutput": "Refusing index setup on database \"riverwood-villa\". Set INVENTORY_INDEX_SETUP_CONFIRM=approved only after owner sign-off.",
+    "npmDryRunIncompleteWithoutArgs": true,
+    "npmDryRunOutput": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nError: --db is required\n    at assertSafeDbName (file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/inventory-migration-dry-run.mjs:39:20)\n    at main (file:///Users/lahiruharshanajayasinghe/Documents/riverwood-villa/scripts/inventory-migration-dry-run.mjs:62:3)\n    at file:///Users/lahiruharshanajayasinghe/Documents/riverwood-vil"
+  },
+  "workDir": "/Users/lahiruharshanajayasinghe/Documents/riverwood-villa/.tmp-phase16a-tYzQO3"
+}

@@ -6,7 +6,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import type { Booking } from "@/lib/firestore/bookings";
 import { WhatsAppButton } from "@/components/admin/WhatsAppButton";
 
-function formatStayRange(checkIn: string, checkOut: string) {
+function formatStayRange(checkIn: string | Date, checkOut: string | Date) {
   return `${new Date(checkIn).toLocaleDateString()}–${new Date(checkOut).toLocaleDateString()}`;
 }
 
@@ -40,10 +40,6 @@ function buildMessageTemplates(booking: Booking) {
 export function GuestWhatsAppComposer({ booking }: { booking: Booking }) {
   const quickMessages = useMemo(() => buildMessageTemplates(booking), [booking]);
   const [customMessage, setCustomMessage] = useState(quickMessages[0].message);
-
-  const applyTemplate = (message: string) => {
-    setCustomMessage(message);
-  };
 
   const openCustomMessage = () => {
     const trimmed = customMessage.trim();
@@ -81,18 +77,9 @@ export function GuestWhatsAppComposer({ booking }: { booking: Booking }) {
           <span className="admin-results-note">Tap a template, edit if needed, then send.</span>
         </div>
 
-        <div className="admin-message-template-list">
-          {quickMessages.map((template) => (
-            <button
-              key={template.label}
-              type="button"
-              className="admin-message-template-chip"
-              onClick={() => applyTemplate(template.message)}
-            >
-              Use: {template.label}
-            </button>
-          ))}
-        </div>
+        <p className="text-xs" style={{ color: "var(--ops-muted)" }}>
+          The buttons above send their message immediately. Use the field below only for a custom message you edit yourself.
+        </p>
 
         <textarea
           value={customMessage}

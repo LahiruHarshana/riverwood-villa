@@ -1,16 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isNextResponse, requireAdminOrResponse } from "@/lib/auth/admin-session";
 import { getMongoDb, ensureMongoIndexes } from "@/lib/mongodb";
-import { cookies } from "next/headers";
-
-async function requireAdminSession() {
-  const cookieStore = await cookies();
-  return Boolean(cookieStore.get("__session")?.value);
-}
 
 export async function GET(req: NextRequest) {
-  if (!(await requireAdminSession())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const admin = await requireAdminOrResponse();
+  if (isNextResponse(admin)) return admin;
 
   try {
     const url = new URL(req.url);

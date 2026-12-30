@@ -1,0 +1,27 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 test:e2e:reservation-calendar
+> PLAYWRIGHT_CHANNEL=chrome playwright test -c playwright.reservation-calendar.config.ts
+
+[WebServer] ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Running 9 tests using 1 worker
+
+(node:69105) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:57:7 › Phase 11 real reservation calendar › desktop reservation timeline (4.4s)
+  -  2 [desktop-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:102:7 › Phase 11 real reservation calendar › tablet reservation timeline
+  -  3 [desktop-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:109:7 › Phase 11 real reservation calendar › mobile reservation timeline
+(node:69172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  4 [tablet-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:57:7 › Phase 11 real reservation calendar › desktop reservation timeline
+  ✓  5 [tablet-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:102:7 › Phase 11 real reservation calendar › tablet reservation timeline (670ms)
+  -  6 [tablet-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:109:7 › Phase 11 real reservation calendar › mobile reservation timeline
+(node:69191) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  7 [mobile-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:57:7 › Phase 11 real reservation calendar › desktop reservation timeline
+  -  8 [mobile-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:102:7 › Phase 11 real reservation calendar › tablet reservation timeline
+  ✓  9 [mobile-chrome] › tests/e2e/phase-11-real-reservation-calendar.spec.ts:109:7 › Phase 11 real reservation calendar › mobile reservation timeline (942ms)
+
+  6 skipped
+  3 passed (10.5s)

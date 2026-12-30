@@ -1,0 +1,5 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> riverwood-villa@0.1.0 lint
+> eslint lib/domain lib/services lib/auth lib/db lib/config lib/validation tests app/api/admin --max-warnings=0
+
